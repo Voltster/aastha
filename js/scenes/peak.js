@@ -635,9 +635,10 @@
       lit: false, conf: false, settled: false, chase: false, step: -1, slow: 0, panic: false, enc: null, sc: null,
       wall: null, lastCT: null, lastU: null, lastAt: 0, t1: 0 };
     stateFor(r.sung ? 'sung' : 'plain', s.reason, B, s.nameAt);
-    /* t = 0: black, silent, the chrome away, the shot back from the wish's push-in */
+    /* t = 0: black, switch to celebration song (hbd.mp3), chrome away, shot back from wish push-in */
     var el = BDAY.audio.el;
     if (el && !el.paused) BDAY.audio.hush(0);
+    if (BDAY.audio.prepareCelebration) BDAY.audio.prepareCelebration();
     BDAY.room.cue('black', { ms: 0 });
     BDAY.ui.chrome.mode('off');
     if (shotEl.classList.contains('is-pushed')) BDAY.director.shotState('table', 'normal', { ms: 0 });

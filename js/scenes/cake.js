@@ -42,60 +42,144 @@
   function pctW(wu) { return f(wu / UW * 100) + '%'; }   // margins and widths are % of the slot's width
   function yTop(x) { return TOP_Y + TOP_RY * Math.sqrt(Math.max(0, 1 - (x / TOP_RX) * (x / TOP_RX))); }
 
-  /* ---- the static art (physical materials only: sponge, frosting, glaze, wax, china, wood) ---- */
+  /* ---- hand-crafted SVG cake uniting the Strawberry Cream & Chocolate Drip references ---- */
   function glazePath() {
-    var r = U.rng(5), d = 'M-100 ' + TOP_Y + 'L-100 ' + f(yTop(-100) + 5), x = -100;
-    var yb = function (v) { return yTop(v) + 5; };
+    var r = U.rng(9), d = 'M-100 ' + TOP_Y + 'L-100 ' + f(yTop(-100) + 10), x = -100;
+    var yb = function (v) { return yTop(v) + 10; };
     while (x < 100) {
-      var x1 = Math.min(100, x + 5 + r() * 7);
-      if (r() < 0.74 && x > -99 && x1 < 99) {
+      var x1 = Math.min(100, x + 7 + r() * 8);
+      if (r() < 0.78 && x > -98 && x1 < 98) {
         var mid = (x + x1) / 2, face = Math.sqrt(Math.max(0, 1 - (mid / 100) * (mid / 100)));
-        var depth = (6 + r() * (r() < 0.3 ? 34 : 18)) * (0.35 + 0.65 * face);
-        d += 'C' + f(x) + ' ' + f(yb(x) + depth) + ' ' + f(x1) + ' ' + f(yb(x1) + depth) + ' ' + f(x1) + ' ' + f(yb(x1));
+        var depth = (12 + r() * (r() < 0.36 ? 34 : 18)) * (0.45 + 0.55 * face);
+        d += 'C' + f(x + 1) + ' ' + f(yb(x) + depth) + ' ' + f(x1 - 1) + ' ' + f(yb(x1) + depth) + ' ' + f(x1) + ' ' + f(yb(x1));
       } else d += 'L' + f(x1) + ' ' + f(yb(x1));
       x = x1;
     }
     return d + 'L100 ' + TOP_Y + 'Z';
   }
-  function pearls() {
+  function glazeSheen() {
+    return '<path d="M-86 105 C-84 114 -82 118 -81 124 M-52 111 C-51 124 -49 128 -48 134 M-18 114 C-17 123 -16 126 -15 130 ' +
+      'M20 113 C21 128 23 135 24 140 M58 109 C59 119 60 123 61 127 M82 104 C83 111 84 114 84 117" ' +
+      'fill="none" stroke="#B9876E" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>';
+  }
+  function berrySvg(cx, cy, s, rot) {
+    return '<g transform="translate(' + f(cx) + ' ' + f(cy) + ') rotate(' + f(rot || 0) + ') scale(' + f(s) + ')">' +
+      '<path d="M0 -13 C7 -13 11 -6 10 2 C8.5 9 4 13 0 14 C-4 13 -8.5 9 -10 2 C-11 -6 -7 -13 0 -13 Z" fill="url(#cake-berry)"/>' +
+      '<ellipse cx="-4" cy="-5" rx="2.4" ry="4.6" fill="#FF9AA8" opacity=".48" transform="rotate(-12 -4 -5)"/>' +
+      '<g fill="#F8D27A" opacity=".82">' +
+        '<circle cx="-4.2" cy="-2" r=".75"/><circle cx="0.6" cy="-5.5" r=".75"/><circle cx="4.8" cy="-1.5" r=".75"/>' +
+        '<circle cx="-3.6" cy="4.2" r=".75"/><circle cx="1.2" cy="2.6" r=".75"/><circle cx="4.4" cy="4.6" r=".75"/>' +
+        '<circle cx="-1" cy="8.5" r=".7"/><circle cx="2.2" cy="8.6" r=".7"/>' +
+      '</g>' +
+      '<path d="M-7 -12 C-4 -10 -2 -11 0 -14 C2 -11 4 -10 7 -12 C4 -13.5 2 -14 0 -16 C-2 -14 -4 -13.5 -7 -12 Z" fill="#3D7A3C"/>' +
+      '<path d="M-5 -11.5 C-2 -9.5 0 -10 0 -13 C0 -10 2 -9.5 5 -11.5" fill="none" stroke="#68A860" stroke-width=".9" stroke-linecap="round"/>' +
+    '</g>';
+  }
+  function rosettes() {
+    var out = '', count = 13;
+    for (var i = 0; i < count; i++) {
+      var a = Math.PI * (0.06 + 0.88 * i / (count - 1));
+      var x = -Math.cos(a) * 90, y = TOP_Y + Math.sin(a) * (TOP_RY - 2.5) - 4;
+      out += '<g transform="translate(' + f(x) + ' ' + f(y) + ')">' +
+        '<ellipse cx="0" cy="4" rx="11.5" ry="6.2" fill="#E8D2C3"/>' +
+        '<ellipse cx="0" cy="2" rx="10.8" ry="6.6" fill="url(#cake-cream)"/>' +
+        '<path d="M-6.5 1.5 C-4 -4 4 -4 6.5 1.5 C3 -0.5 -3 -0.5 -6.5 1.5 Z" fill="#FFFDF8" opacity=".9"/>' +
+        '<path d="M-3 -3.2 C-1 -6.5 2.5 -5.8 3.5 -2.2" fill="none" stroke="#E4CEBF" stroke-width="1" stroke-linecap="round"/>' +
+      '</g>';
+    }
+    return out;
+  }
+  function topStrawberries() {
+    return berrySvg(-64, 79, 0.92, -16) +
+      berrySvg(-36, 75, 0.86, -8) +
+      berrySvg(-12, 74, 0.88, 6) +
+      berrySvg(14, 74, 0.9, -6) +
+      berrySvg(39, 76, 0.88, 11) +
+      berrySvg(64, 80, 0.9, 17);
+  }
+  function baseStrawberries() {
+    var out = '', xs = [-88, -66, -44, -22, 0, 22, 44, 66, 88];
+    xs.forEach(function (x, i) {
+      var face = Math.sqrt(Math.max(0, 1 - (x / 100) * (x / 100)));
+      var y = 176 + TOP_RY * face - 2;
+      var s = 0.72 + 0.2 * face;
+      out += berrySvg(x, y, s, (i % 2 ? 5 : -5));
+    });
+    return out;
+  }
+  function sprinkles() {
+    var r = U.rng(23), colors = ['#E54B6A', '#56B4E9', '#F4C44E', '#A874D9', '#FF8DA1', '#5AC28E'];
     var out = '';
-    for (var i = 0; i <= 16; i++) {
-      var x = -96 + i * 12, y = 178 + TOP_RY * Math.sqrt(1 - (x / 100) * (x / 100)) + 0.5, r = 4.3 + 1.1 * (1 - Math.abs(x) / 100);
-      out += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '"/>';
+    for (var i = 0; i < 42; i++) {
+      var x = -90 + r() * 180;
+      var y = 118 + r() * 44;
+      var rot = r() * 180;
+      var col = colors[i % colors.length];
+      out += '<rect x="' + f(x) + '" y="' + f(y) + '" width="4" height="1.9" rx=".9" fill="' + col + '" transform="rotate(' + f(rot) + ' ' + f(x + 2) + ' ' + f(y + 1) + ')"/>';
+    }
+    /* a few playful sprinkles tucked across the whipped rosettes */
+    for (var j = 0; j < 14; j++) {
+      var rx = -76 + j * 11.8 + (r() - 0.5) * 4;
+      var ry = 85 + (r() - 0.5) * 8 + Math.sin(j) * 3;
+      out += '<circle cx="' + f(rx) + '" cy="' + f(ry) + '" r="1.45" fill="' + colors[(j + 2) % colors.length] + '"/>';
     }
     return out;
   }
   function artMarkup() {
-    var pink = tok('--c-surprise', '#D96B84'), frost = tok('--c-frosting', '#F8E1C8');
+    var pink = tok('--c-surprise', '#D96B84');
     return '<defs>' +
-      '<linearGradient id="cake-side" x1="0" x2="1"><stop offset="0" stop-color="#3E1D20"/><stop offset=".15" stop-color="#97563F"/>' +
-        '<stop offset=".5" stop-color="#E3A27A"/><stop offset=".85" stop-color="#97563F"/><stop offset="1" stop-color="#3E1D20"/></linearGradient>' +
-      '<linearGradient id="cake-side-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A6" stop-opacity=".36"/>' +
-        '<stop offset=".38" stop-color="#FFD9A6" stop-opacity="0"/><stop offset="1" stop-color="#1A0D10" stop-opacity=".38"/></linearGradient>' +
-      '<radialGradient id="cake-top" cx=".5" cy="-.1" r="1.1"><stop offset="0" stop-color="#FFF6E2"/><stop offset=".55" stop-color="' + frost + '"/>' +
-        '<stop offset="1" stop-color="#D39A70"/></radialGradient>' +
-      '<linearGradient id="cake-glaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A7B8"/><stop offset=".35" stop-color="' + pink + '"/>' +
-        '<stop offset="1" stop-color="#9A3650"/></linearGradient>' +
-      '<linearGradient id="cake-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E0BD"/><stop offset="1" stop-color="#A88A6C"/></linearGradient>' +
-      '<linearGradient id="cake-stem" x1="0" x2="1"><stop offset="0" stop-color="#2E2024"/><stop offset=".5" stop-color="#8A6A58"/><stop offset="1" stop-color="#2E2024"/></linearGradient>' +
-      '<linearGradient id="cake-round" x1="0" x2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".42"/><stop offset=".3" stop-color="#FFF" stop-opacity="0"/>' +
+      /* Blush-ivory strawberry buttercream cylinder */
+      '<linearGradient id="cake-side" x1="0" x2="1"><stop offset="0" stop-color="#8A6062"/><stop offset=".16" stop-color="#D9B4B2"/>' +
+        '<stop offset=".5" stop-color="#FBF0EC"/><stop offset=".84" stop-color="#DDB8B6"/><stop offset="1" stop-color="#8A6062"/></linearGradient>' +
+      '<linearGradient id="cake-side-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9F4" stop-opacity=".35"/>' +
+        '<stop offset=".45" stop-color="#F4D3D2" stop-opacity=".18"/><stop offset="1" stop-color="#3A1A20" stop-opacity=".28"/></linearGradient>' +
+      '<radialGradient id="cake-top" cx=".5" cy="-.1" r="1.1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".6" stop-color="#FBF0E6"/>' +
+        '<stop offset="1" stop-color="#DFC4B8"/></radialGradient>' +
+      /* Glossy dark chocolate ganache drip */
+      '<linearGradient id="cake-choc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2A1C"/><stop offset=".38" stop-color="#381810"/>' +
+        '<stop offset="1" stop-color="#1E0C08"/></linearGradient>' +
+      /* Whipped vanilla cream rosettes */
+      '<radialGradient id="cake-cream" cx=".4" cy=".25" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#FAF0E2"/>' +
+        '<stop offset="1" stop-color="#E2CEBC"/></radialGradient>' +
+      /* Fresh glossy ruby strawberries */
+      '<radialGradient id="cake-berry" cx=".38" cy=".28" r=".78"><stop offset="0" stop-color="#FF5A6E"/><stop offset=".48" stop-color="#D61E34"/>' +
+        '<stop offset="1" stop-color="#7B0B1A"/></radialGradient>' +
+      /* Champagne-gold cake plate */
+      '<linearGradient id="cake-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E4C4"/><stop offset=".5" stop-color="#C8A26A"/><stop offset="1" stop-color="#8A683D"/></linearGradient>' +
+      '<linearGradient id="cake-stem" x1="0" x2="1"><stop offset="0" stop-color="#3D2B1B"/><stop offset=".5" stop-color="#B68F5A"/><stop offset="1" stop-color="#3D2B1B"/></linearGradient>' +
+      '<linearGradient id="cake-round" x1="0" x2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".46"/><stop offset=".3" stop-color="#FFF" stop-opacity="0"/>' +
         '<stop offset=".62" stop-color="#3A0F1C" stop-opacity="0"/><stop offset="1" stop-color="#3A0F1C" stop-opacity=".34"/></linearGradient>' +
+      /* Festive multi-color candy-striped candle patterns */
       '<pattern id="cake-twist" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
-        '<rect width="7" height="9" fill="#F7E2C8"/><rect width="7" height="3.3" fill="' + pink + '"/></pattern>' +
+        '<rect width="7" height="9" fill="#FFF6EC"/><rect width="7" height="3.3" fill="' + pink + '"/></pattern>' +
+      '<pattern id="cake-twist-0" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
+        '<rect width="7" height="9" fill="#FFF8F4"/><rect width="7" height="3.5" fill="#D92638"/></pattern>' +
+      '<pattern id="cake-twist-1" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
+        '<rect width="7" height="9" fill="#FFF8F4"/><rect width="7" height="3.5" fill="#3B8FC2"/></pattern>' +
+      '<pattern id="cake-twist-2" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
+        '<rect width="7" height="9" fill="#FFF8F4"/><rect width="7" height="3.5" fill="#9E5EB6"/></pattern>' +
+      '<pattern id="cake-twist-3" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
+        '<rect width="7" height="9" fill="#FFF8F4"/><rect width="7" height="3.5" fill="#E6A93B"/></pattern>' +
+      '<pattern id="cake-twist-4" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(-38)">' +
+        '<rect width="7" height="9" fill="#FFF8F4"/><rect width="7" height="3.5" fill="#D96B84"/></pattern>' +
       '<filter id="cake-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>' +
       '</defs>' +
       '<g id="cake-scene">' +
         '<ellipse cx="0" cy="235" rx="112" ry="5" fill="#000" opacity=".6" filter="url(#cake-soft)"/>' +
         '<path d="M-12 203L12 203 15.5 227-15.5 227Z" fill="url(#cake-stem)"/>' +
-        '<ellipse cx="0" cy="227.5" rx="' + STAND_RX + '" ry="7" fill="#4A3530"/><ellipse cx="0" cy="226" rx="' + STAND_RX + '" ry="5.5" fill="#9C7F68"/>' +
-        '<ellipse cx="0" cy="190" rx="122" ry="15.5" fill="#5A4038"/><ellipse cx="0" cy="187.5" rx="122" ry="14" fill="url(#cake-plate)"/>' +
+        '<ellipse cx="0" cy="227.5" rx="' + STAND_RX + '" ry="7" fill="#543A22"/><ellipse cx="0" cy="226" rx="' + STAND_RX + '" ry="5.5" fill="#C29C63"/>' +
+        '<ellipse cx="0" cy="190" rx="124" ry="15.5" fill="#6E4E2E"/><ellipse cx="0" cy="187.5" rx="124" ry="14" fill="url(#cake-plate)"/>' +
+        '<ellipse cx="0" cy="186" rx="116" ry="12" fill="none" stroke="#FFF2D6" stroke-opacity=".55" stroke-width="1"/>' +
         '<path d="M-100 ' + TOP_Y + 'V178A100 15 0 0 0 100 178V' + TOP_Y + 'Z" fill="url(#cake-side)"/>' +
         '<path d="M-100 ' + TOP_Y + 'V178A100 15 0 0 0 100 178V' + TOP_Y + 'Z" fill="url(#cake-side-v)"/>' +
-        '<path d="M-99 94V178M99 94V178" stroke="#FFB5C4" stroke-opacity=".6" stroke-width="1.8"/>' +
-        '<g fill="#F4D7B2">' + pearls() + '</g>' +
-        '<path d="' + glazePath() + '" fill="url(#cake-glaze)"/>' +
+        '<g>' + sprinkles() + '</g>' +
+        '<path d="' + glazePath() + '" fill="url(#cake-choc)"/>' +
+        glazeSheen() +
         '<ellipse cx="0" cy="' + TOP_Y + '" rx="' + TOP_RX + '" ry="' + TOP_RY + '" fill="url(#cake-top)"/>' +
-        '<path d="M-96 86A100 15 0 0 1 96 86" fill="none" stroke="#FFF6E2" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<ellipse cx="0" cy="' + TOP_Y + '" rx="' + TOP_RX + '" ry="' + TOP_RY + '" fill="url(#cake-choc)" opacity=".9"/>' +
+        '<g>' + topStrawberries() + '</g>' +
+        '<g>' + rosettes() + '</g>' +
+        '<g>' + baseStrawberries() + '</g>' +
         '<g class="cake-candles"></g>' +
       '</g>';
   }
@@ -185,7 +269,8 @@
   function candleArt(g) {
     var kids = [S('ellipse', { cx: '0', cy: '1', rx: g.digit ? '20' : '5.4', ry: g.digit ? '2.6' : '1.7', fill: '#6B3A33', opacity: '.5' })];
     if (!g.digit) {
-      kids.push(S('rect', { x: '-3.5', y: f(-PLAIN_H), width: '7', height: f(PLAIN_H), rx: '1.6', fill: 'url(#cake-twist)' }));
+      var pat = 'url(#cake-twist-' + (g.i % 5) + ')';
+      kids.push(S('rect', { x: '-3.5', y: f(-PLAIN_H), width: '7', height: f(PLAIN_H), rx: '1.6', fill: pat }));
       kids.push(S('rect', { x: '-3.5', y: f(-PLAIN_H), width: '7', height: f(PLAIN_H), rx: '1.6', fill: 'url(#cake-round)' }));
       kids.push(S('ellipse', { cx: '0', cy: f(-PLAIN_H), rx: '3.5', ry: '1.2', fill: '#FFEAD0' }));
     } else if (digits === 'tube') {
@@ -841,6 +926,7 @@
       setOwn(1, 0);
       setState();
       BDAY.room.cue('candle', { ms: 0 });
+      if (BDAY.audio.restoreMain) BDAY.audio.restoreMain();
       placePool();
       wish(true);
       return;

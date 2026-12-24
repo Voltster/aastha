@@ -14,26 +14,58 @@
 .proj-frame{opacity:0;rotate:var(--lean,-1.8deg);isolation:isolate;pointer-events:none;transform-origin:center 75%}
 .proj-photo{width:100%;height:100%;max-width:none;object-fit:contain}
 .proj-frame::before{content:"";position:absolute;inset:calc(-1 * var(--proj-edge));bottom:calc(-2.8 * var(--proj-edge));
-  z-index:-1;background:#fffef9 url("../../assets/art/paper.svg") repeat 0 0 / 280px;
-  box-shadow:0 2px 4px #57212b26, 1px 13px 23px -6px #54132a4d}
-.proj-frame::after{content:"";position:absolute;width:min(54%,156px);height:clamp(19px,4vmin,42px);
-  left:50%;top:calc(-1 * var(--proj-edge));translate:-50% -50%;rotate:-6deg;clip-path:var(--tear);
-  background:repeating-linear-gradient(0deg,#ffffff1c 0 1px,transparent 1px 3px),#efb6b0ce}
-.proj-frame:nth-child(odd)::after{rotate:5deg;background-color:#afbeaacc}
-.proj-frame .pressed{position:absolute;z-index:1;bottom:-6%;left:91%;width:min(27%,15vh,114px);aspect-ratio:3/4;
-  transform-origin:bottom left;background:url("../../assets/art/sprig.webp") no-repeat left bottom / contain;rotate:-13deg;
-  filter:drop-shadow(2px 5px 3px #6d13222a)}
-.proj-frame:nth-child(even) .pressed{left:9%;scale:-1 1;rotate:12deg}
+  z-index:-1;background:#F3E5D0 url("../../assets/art/paper.svg") repeat 0 0 / 280px;
+  box-shadow:0 2px 4px #4A1C242E, 1px 14px 26px -6px #3F0F2055;border-radius:3px}
+/* Sunflower kraft scrapbook card (reference 1) */
+.proj-frame[data-scrap="sunflower"]::before{
+  background:radial-gradient(circle at 20% 20%, #FFF9EE 0%, transparent 60%),
+    url("../../assets/art/paper.svg") repeat 0 0 / 280px, #EFE0C9;
+  outline:1px dashed rgba(110,76,48,.22);outline-offset:-5px}
+.proj-frame[data-scrap="sunflower"]::after{content:"";position:absolute;width:min(46%,136px);height:clamp(20px,3.8vmin,34px);
+  left:50%;top:calc(-1 * var(--proj-edge));translate:-50% -48%;rotate:-5deg;clip-path:var(--tear);
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 8px, transparent 8px 16px), rgba(226,184,104,.82);
+  box-shadow:0 2px 4px rgba(58,34,14,.22)}
+.proj-frame[data-scrap="sunflower"] .pressed{position:absolute;z-index:2;bottom:-14%;left:-14%;width:min(36%,18vh,132px);aspect-ratio:1;
+  transform-origin:center;background:url("../../assets/art/sunflower.svg") no-repeat center / contain;rotate:-12deg;
+  filter:drop-shadow(2px 6px 8px rgba(42,20,6,.32))}
+.proj-frame[data-scrap="sunflower"] .scrap-badge{position:absolute;z-index:2;top:-15%;right:-13%;width:min(32%,15vh,112px);aspect-ratio:1;
+  background:url("../../assets/art/sunflower.svg") no-repeat center / contain;rotate:22deg;
+  filter:drop-shadow(2px 5px 7px rgba(42,20,6,.28))}
+.proj-frame[data-scrap="sunflower"] .scrap-doodle{position:absolute;z-index:1;bottom:-10%;right:-15%;width:min(28%,13vh,96px);aspect-ratio:1;
+  background:url("../../assets/art/doodles.svg") no-repeat center / contain;opacity:.72;pointer-events:none}
+
+/* Burgundy hibiscus & cherries Polaroid collage card (reference 2) */
+.proj-frame[data-scrap="hibiscus"]::before{
+  background:linear-gradient(155deg, #7A2235, #5B1626 65%, #440E1A);
+  box-shadow:0 3px 6px rgba(40,8,18,.35), 2px 16px 30px -6px rgba(52,10,24,.55);
+  border-bottom:4px solid #C84D5F}
+.proj-frame[data-scrap="hibiscus"]::after{content:"";position:absolute;width:clamp(18px,3.4vmin,26px);height:clamp(18px,3.4vmin,26px);
+  left:50%;top:calc(-1 * var(--proj-edge));translate:-50% -38%;rotate:0deg;border-radius:50%;clip-path:none;
+  background:radial-gradient(circle at 34% 30%, #FF6B7B, #C81D32 58%, #700916 100%);
+  box-shadow:0 4px 7px rgba(24,4,10,.45), inset 0 -2px 3px rgba(0,0,0,.28)}
+.proj-frame[data-scrap="hibiscus"] .pressed{position:absolute;z-index:2;bottom:-15%;right:-14%;left:auto;width:min(38%,19vh,138px);aspect-ratio:1;
+  transform-origin:center;background:url("../../assets/art/hibiscus.svg") no-repeat center / contain;rotate:10deg;scale:1 1;
+  filter:drop-shadow(2px 6px 9px rgba(34,6,14,.38))}
+.proj-frame[data-scrap="hibiscus"] .scrap-badge{position:absolute;z-index:2;top:-16%;left:-14%;width:min(30%,14vh,106px);aspect-ratio:1;
+  background:url("../../assets/art/cherries.svg") no-repeat center / contain;rotate:-14deg;
+  filter:drop-shadow(2px 5px 8px rgba(34,6,14,.32))}
+.proj-frame[data-scrap="hibiscus"] .scrap-doodle{position:absolute;z-index:1;top:-10%;right:-14%;width:min(24%,11vh,80px);aspect-ratio:1;
+  background:url("../../assets/art/hibiscus.svg") no-repeat center / contain;rotate:-140deg;opacity:.85;pointer-events:none;
+  filter:drop-shadow(1px 3px 5px rgba(34,6,14,.28))}
+
 @media (prefers-reduced-motion:no-preference){
   .proj-frame.is-active::after{animation:stick-print calc(410ms * var(--t-scale)) var(--ease-out) calc(380ms * var(--t-scale)) backwards}
-  .proj-frame.is-active .pressed{animation:press-flower calc(550ms * var(--t-scale)) var(--ease-out) calc(450ms * var(--t-scale)) backwards}
+  .proj-frame.is-active .pressed{animation:press-flower calc(550ms * var(--t-scale)) var(--ease-out) calc(440ms * var(--t-scale)) backwards}
+  .proj-frame.is-active .scrap-badge{animation:press-badge calc(520ms * var(--t-scale)) var(--ease-out) calc(520ms * var(--t-scale)) backwards}
 }
 @keyframes stick-print{from{opacity:0;transform:translateY(-16px) rotate(-5deg) scale(1.2)}}
-@keyframes press-flower{from{opacity:0;transform:rotate(28deg) translateY(-25px)}}
+@keyframes press-flower{from{opacity:0;transform:rotate(24deg) scale(.82) translateY(-18px)}}
+@keyframes press-badge{from{opacity:0;transform:rotate(-20deg) scale(.72) translateY(-14px)}}
 .proj-frame--title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,18px);
-  text-align:center;background:#f8e9e0 url("../../assets/art/paper.svg") repeat 0 0 / 280px}
-.proj-portrait{flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:78%;max-height:60%;object-fit:contain}
-.proj-name{max-width:100%;font:400 clamp(30px,7vh,88px)/1 var(--handwriting);color:#a91d47;text-wrap:balance;overflow-wrap:anywhere}
+  text-align:center;background:#F6EAD6 url("../../assets/art/paper.svg") repeat 0 0 / 280px}
+.proj-portrait{flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:78%;max-height:60%;object-fit:contain;
+  border-radius:8px;box-shadow:0 6px 18px rgba(48,18,22,.22)}
+.proj-name{max-width:100%;font:400 clamp(30px,7vh,88px)/1 var(--handwriting);color:#8C1E3C;text-wrap:balance;overflow-wrap:anywhere}
 .proj-frame--bare .proj-name{font-size:var(--step-display)}
 
 /* ---- the dock: a caption steps down one size before it wraps past three lines (never cut) ---- */

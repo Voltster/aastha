@@ -56,8 +56,11 @@ p{margin:0}
   background:rgba(255,248,244,.55);opacity:.6}
 .petals i:nth-child(even){border-radius:0 150% 0 150%;
   background:radial-gradient(circle at 70% 30%, #FFF8F4 0%, #F2CAD4 58%, #E08AA0 100%)}
-.petals i:nth-child(3n){width:10px;height:13px;opacity:.75}
-.petals i:nth-child(4n){width:16px;height:21px;opacity:.65}
+/* Every 4th petal is a warm golden sunflower petal! */
+.petals i:nth-child(4n){width:14px;height:20px;border-radius:100% 18% 100% 18%;
+  background:radial-gradient(circle at 35% 30%, #FFE685 0%, #F4B223 58%, #C9760B 100%);
+  box-shadow:0 0 8px rgba(244,178,35,.28)}
+.petals i:nth-child(3n){width:10px;height:13px;opacity:.78}
 .petals i:nth-child(1){left:4%;--pd:15s;--pdelay:-2s;--px:75px;--pr:260deg}
 .petals i:nth-child(2){left:12%;--pd:19s;--pdelay:-9s;--px:-55px;--pr:-310deg}
 .petals i:nth-child(3){left:21%;--pd:13s;--pdelay:-5s;--px:90px;--pr:220deg}

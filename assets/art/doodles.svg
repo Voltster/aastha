@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <g fill="none" stroke="#2B1A16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".65">
+    <!-- Botanical leaf sprig -->
+    <path d="M22 104 C44 82 62 56 80 22"/>
+    <path d="M40 84 C30 74 30 60 40 58 C44 68 44 78 40 84 Z"/>
+    <path d="M44 78 C58 76 66 66 64 56 C54 60 48 68 44 78 Z"/>
+    <path d="M58 58 C48 48 48 34 58 32 C62 42 62 52 58 58 Z"/>
+    <path d="M62 52 C76 50 84 40 82 30 C72 34 66 42 62 52 Z"/>
+    <!-- 4-point sparkles -->
+    <path d="M92 66 Q94 76 104 78 Q94 80 92 90 Q90 80 80 78 Q90 76 92 66 Z" stroke="#D99B26" stroke-width="1.5"/>
+    <path d="M24 28 Q25 34 31 35 Q25 36 24 42 Q23 36 17 35 Q23 34 24 28 Z"/>
+    <!-- Tiny hand-drawn heart -->
+    <path d="M96 34 C96 30 90 30 90 34 C90 38 96 42 96 42 C96 42 102 38 102 34 C102 30 96 30 96 34 Z"/>
+    <!-- Little dots -->
+    <circle cx="88" cy="18" r="1.2" fill="#2B1A16"/>
+    <circle cx="96" cy="14" r="1.2" fill="#2B1A16"/>
+    <circle cx="102" cy="22" r="1.2" fill="#2B1A16"/>
+  </g>
+</svg>

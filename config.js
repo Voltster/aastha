@@ -62,12 +62,11 @@ window.BDAY_CONFIG = {
 
   /* ---------- 6. Music ----------------------------------------------------- */
   music: {
-    src: "assets/audio/hbd.mp3",   // "" = no music at all
-    volume: 0.9,                   // 0 (silent) to 1 (full)
-    // At the big moment the room sings "happy birthday dear ..." and her name
-    // lights up exactly on the name. These three numbers fit hbd.mp3 only.
-    // Using another song? Leave them alone: when your song is a different
-    // length, the page notices and restarts your song from the top instead.
+    src: "assets/audio/tera_hone_laga_hun.mp3",   // main song (record player, cake wish). "" = no music
+    celebrationSrc: "assets/audio/hbd.mp3",       // plays right when she blows out the candles!
+    volume: 0.9,                                  // 0 (silent) to 1 (full)
+    // At the big moment (after blowing out the candles) hbd.mp3 plays and her
+    // name lights up right on the beat. These three numbers fit hbd.mp3.
     nameAt: 50.36,                 // the second where hbd.mp3 sings the name
     beat: 0.673,                   // seconds per beat (89 beats a minute)
     songLength: 77.45              // how long hbd.mp3 is, in seconds

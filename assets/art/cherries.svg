@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <defs>
+    <radialGradient id="ch-berry" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#E6394F"/>
+      <stop offset="48%" stop-color="#9E0B22"/>
+      <stop offset="100%" stop-color="#4A0410"/>
+    </radialGradient>
+    <linearGradient id="ch-bow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7BFD0"/>
+      <stop offset="55%" stop-color="#E893AC"/>
+      <stop offset="100%" stop-color="#C96480"/>
+    </linearGradient>
+  </defs>
+  <!-- White sticker halo -->
+  <g stroke="#FFFDF8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M70 30 C58 58 46 78 44 96"/>
+    <path d="M70 30 C82 58 94 78 96 96"/>
+    <circle cx="44" cy="96" r="21" fill="#FFFDF8"/>
+    <circle cx="96" cy="96" r="21" fill="#FFFDF8"/>
+    <path d="M70 30 C44 10 18 16 26 36 C34 48 56 38 70 30 Z" fill="#FFFDF8"/>
+    <path d="M70 30 C96 10 122 16 114 36 C106 48 84 38 70 30 Z" fill="#FFFDF8"/>
+  </g>
+  <!-- Stems -->
+  <path d="M70 30 C58 58 46 78 44 96" fill="none" stroke="#6B7844" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M70 30 C82 58 94 78 96 96" fill="none" stroke="#6B7844" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Paired glossy cherries -->
+  <circle cx="44" cy="96" r="21" fill="url(#ch-berry)"/>
+  <circle cx="96" cy="96" r="21" fill="url(#ch-berry)"/>
+  <!-- Glossy highlights -->
+  <path d="M32 88 C33 82 39 79 44 80" fill="none" stroke="#FFF4F6" stroke-width="3.4" stroke-linecap="round" opacity=".78"/>
+  <circle cx="31" cy="95" r="2.2" fill="#FFF4F6" opacity=".68"/>
+  <path d="M84 88 C85 82 91 79 96 80" fill="none" stroke="#FFF4F6" stroke-width="3.4" stroke-linecap="round" opacity=".78"/>
+  <circle cx="83" cy="95" r="2.2" fill="#FFF4F6" opacity=".68"/>
+  <!-- Pink satin ribbon bow -->
+  <path d="M68 33 L48 64 L57 62 L70 38 Z" fill="url(#ch-bow)" stroke="#A84C66" stroke-width=".8"/>
+  <path d="M72 33 L92 64 L83 62 L70 38 Z" fill="url(#ch-bow)" stroke="#A84C66" stroke-width=".8"/>
+  <path d="M70 30 C44 10 18 16 26 36 C34 48 56 38 70 30 Z" fill="url(#ch-bow)" stroke="#A84C66" stroke-width="1"/>
+  <path d="M70 30 C96 10 122 16 114 36 C106 48 84 38 70 30 Z" fill="url(#ch-bow)" stroke="#A84C66" stroke-width="1"/>
+  <ellipse cx="70" cy="31" rx="7.5" ry="6" fill="#E893AC" stroke="#A84C66" stroke-width="1"/>
+</svg>

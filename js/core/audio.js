@@ -8,7 +8,9 @@
   var activeSrc = '', trackToken = 0, mainSavedT = 0;
   var A = {};
 
-  function M() { return (BDAY.cfg && BDAY.cfg.music) || { src: '', volume: 1, beat: 0.673 }; }
+  function M() { return (BDAY.cfg && BDAY.cfg.music) || { src: '', celebrationSrc: '', volume: 1, beat: 0.673 }; }
+  function celebSrc() { var m = M(); return m.celebrationSrc || m.src || ''; }
+  var celebDuration = NaN;
   function warnOnce(key, err) {
     if (warned[key]) return;
     warned[key] = true;
@@ -110,12 +112,22 @@
         setState('missing');
       });
       el.addEventListener('loadedmetadata', function () {
-        if (activeSrc && activeSrc !== M().src) return;
+        if (activeSrc && activeSrc === celebSrc()) celebDuration = el.duration;
+        if (activeSrc && activeSrc !== celebSrc()) return;
         var len = M().songLength;
         if (typeof len === 'number' && isFinite(el.duration) && Math.abs(el.duration - len) > 0.75) {
           BDAY.notes.add('songSync', { seconds: len });
         }
       });
+      /* Quietly probe hbd.mp3's duration once so peak sync knows it before the candles go out */
+      if (celebSrc() && celebSrc() !== src) {
+        try {
+          var probe = new Audio();
+          probe.preload = 'metadata';
+          probe.addEventListener('loadedmetadata', function () { celebDuration = probe.duration; });
+          probe.src = celebSrc();
+        } catch (e) { /* ignore */ }
+      }
       el.addEventListener('timeupdate', function () { BDAY.state.song = { state: state, t: songT() }; });
       activeSrc = src;
       el.src = src;
@@ -230,11 +242,27 @@
     }
     return Promise.resolve(swapNow());
   };
-  /* Switch back to the main birthday song (hbd.mp3) so cake + peak beat sync stay accurate. */
+  /* Switch back to the main song (tera_hone_laga_hun.mp3) for record, projector title, and cake wish. */
   A.restoreMain = function (fromSec) {
     var mainSrc = M().src;
     if (!mainSrc || activeSrc === mainSrc) return Promise.resolve(true);
     return A.playTrack(mainSrc, { fromSec: fromSec != null ? fromSec : mainSavedT || 0, ms: 380 });
+  };
+  /* Switch to the celebration birthday song (hbd.mp3) right when the candles are blown out. */
+  A.prepareCelebration = function () {
+    var target = celebSrc();
+    if (!el || state === 'missing' || !target || activeSrc === target) return;
+    trackToken++;
+    silenceToken++;
+    stopFade();
+    activeSrc = target;
+    try {
+      el.pause();
+      el.src = target;
+      el.currentTime = 0;
+      if (el.load) el.load();
+    } catch (e) { /* ignore */ }
+    setVol(M().volume);
   };
   A.seek = function (sec) {
     if (!el || state === 'missing') return Promise.resolve(false);
@@ -301,14 +329,15 @@
     setState(state === 'missing' ? 'missing' : 'idle');
   };
   A.sync = function () {
-    var m = M(), B = m.beat, r = null;
+    var m = M(), B = m.beat, r = null, target = celebSrc();
+    var dur = activeSrc === target && isFinite(el && el.duration) ? el.duration : celebDuration;
     if (!el || state === 'missing') r = 'missing';
     else if (state === 'blocked') r = 'blocked';
     else if (userPaused || (state !== 'playing' && state !== 'hushed')) r = 'paused';
     else if (BDAY.clock.scale !== 1) r = 'fast';
     else if (typeof m.nameAt !== 'number' || typeof m.songLength !== 'number' || typeof B !== 'number' ||
       m.nameAt - 4 * B < 0) r = 'cue';
-    else if (!(Math.abs(el.duration - m.songLength) <= 0.75)) r = 'length';
+    else if (!(Math.abs(dur - m.songLength) <= 0.75)) r = 'length';
     return { sing: r === null, reason: r, B: B, nameAt: m.nameAt };
   };
   /* The song clock: currentTime − origin while the song advances; after 600 design ms without

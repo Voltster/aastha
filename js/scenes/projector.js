@@ -280,6 +280,7 @@
     var backwards = res.to < k;
     k = res.to;
     place(f, res.to ? res.slot.ratio : TITLE_R);
+    f.setAttribute('data-scrap', res.to === 0 || res.to % 2 === 1 ? 'sunflower' : 'hibiscus');
     if (res.to) res.slot.img.alt = res.e.caption || BDAY.t('projector.photoAlt', { n: k, total: N }) || '';
     if (res.to && res.e && res.e.music) BDAY.audio.playTrack(res.e.music);
     else if (res.to === 0) BDAY.audio.restoreMain();
@@ -340,7 +341,10 @@
       wall = el('div', { class: 'proj-wall' }, title, slots[0].el, slots[1].el, hit);
       [title, slots[0].el, slots[1].el].forEach(function (frame) {
         frame.appendChild(el('span', { class: 'pressed', 'aria-hidden': 'true' }));
+        frame.appendChild(el('span', { class: 'scrap-badge', 'aria-hidden': 'true' }));
+        frame.appendChild(el('span', { class: 'scrap-doodle', 'aria-hidden': 'true' }));
       });
+      title.setAttribute('data-scrap', 'sunflower');
       root.appendChild(wall);
 
       cap = el('p', { class: 'caption proj-caption', hidden: true });
