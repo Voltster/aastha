@@ -150,7 +150,10 @@ and let this year be your favourite one yet.
       hint: "(Leave this open. It starts by itself.)",
       timerLabel: "Time left until midnight"              // read aloud by screen readers
     },
-    dark: {                                               // scene 1: the scrapbook cover
+    dark: {                                               // scene 1: blank dark room -> scrapbook cover
+      cordLabel: "Pull for the lights",
+      cordAria: "Pull the cord to turn on the lights",
+      cordHint: "(A tap works too.)",
       slug: "24 December 2026",
       greeting: "Happy Birthday,",
       line: "Seven little memories, one big wish for you.",
