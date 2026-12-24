@@ -26,7 +26,7 @@
   };
   var FONT = { family: '"Bungee Hairline", "Helvetica Neue", Roboto, "Segoe UI", sans-serif', weight: '400', sx: 0.64 };
   var SAMPLE = 2;
-  var FACE = ['#ff93ac', '#E8577B', '#b8395c'];   // lit face gradient (top, mid, bottom)
+  var FACE = ['#f2a7b8', '#D96B84', '#a8445f'];   // lit face gradient: dusty rose (top, mid, bottom)
 
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
   function fontAt(px) { return FONT.weight + ' ' + px + 'px ' + FONT.family; }

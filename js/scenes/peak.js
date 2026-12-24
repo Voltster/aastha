@@ -570,7 +570,7 @@
     rebuild();
   }
   function onFontsLate(d) {
-    if (d && d.family === 'Shrikhand') { geometry(); return; }
+    if (d && d.family === 'Fraunces') { geometry(); return; }
     if (!d || d.family !== 'Bungee Hairline' || lateDone || reached || !built) return;
     lateDone = true;
     rebuild();

@@ -7,7 +7,7 @@
 (function (BDAY) {
   'use strict';
   var VB_W = 120, VB_H = 300, BULB_Y = 74 / 300; /* the art's viewBox and where the bulb sits in it */
-  var lamp, glow, bulb, lit, dir, title, playbill, credit, replay, read, reply, relight;
+  var lamp, glow, bulb, lit, dir, title, playbill, credit, replay, read, reply, relight, secretBtn;
   var spot = null, on = false, WAIT = 'curtain-wait', UNLIT = 0.35, gaffers;
   var LAND = '(orientation: landscape) and (max-height: 500px)';
 
@@ -52,8 +52,43 @@
     n.overflowWrap = n.width = '';
     if (word > room && fs > 0) n.fontSize = 'max(var(--step-1), ' + Math.floor(fs * room / word * 10) / 10 + 'px)';
   }
-  function controls() { return [replay, read, reply, relight].filter(Boolean); }
-  function offers(b) { return b !== read || (BDAY.cfg.cards && BDAY.cfg.cards.length > 0); }
+  function controls() { return [replay, read, reply, secretBtn, relight].filter(Boolean); }
+  function offers(b) {
+    if (b === read) return !!(BDAY.cfg.cards && BDAY.cfg.cards.length > 0);
+    if (b === secretBtn) return !!BDAY.t('curtain.secretTitle');
+    return true;
+  }
+  function openSecret(opener) {
+    var el = U().el, label = BDAY.t('curtain.secretLabel'), headTxt = BDAY.t('curtain.secretTitle'), noteTxt = BDAY.t('curtain.secretNote');
+    var closeBtn = BDAY.ui.ghost('curtain.secretClose', 'close-secret', { hidden: false });
+    var sprig = el('div', { class: 'secret-sprig', 'aria-hidden': 'true' });
+    sprig.innerHTML = '<svg viewBox="0 0 180 44" width="160" height="40" focusable="false"><g fill="none" stroke-linecap="round">' +
+      '<path d="M12 30 C52 24 104 16 168 18" stroke="#8a5a68" stroke-width="1.6"/>' +
+      '<path d="M74 22 C82 14 90 12 96 14" stroke="#8a5a68" stroke-width="1.2"/>' +
+      '<g fill="#f2b6c6"><circle cx="48" cy="24" r="5.5"/><circle cx="55" cy="21" r="5"/><circle cx="54" cy="28" r="5"/><circle cx="46" cy="30" r="4.8"/><circle cx="43" cy="24" r="4.8"/></g>' +
+      '<circle cx="50" cy="25.5" r="2.2" fill="#d96b84"/>' +
+      '<g fill="#f6cad6"><circle cx="102" cy="14" r="5"/><circle cx="109" cy="12" r="4.6"/><circle cx="108" cy="18" r="4.6"/><circle cx="101" cy="19" r="4.4"/><circle cx="97" cy="15" r="4.4"/></g>' +
+      '<circle cx="103.5" cy="15.5" r="2" fill="#d96b84"/>' +
+      '<g fill="#f4bccb"><circle cx="140" cy="17" r="4.4"/><circle cx="146" cy="15" r="4"/><circle cx="145" cy="21" r="4"/><circle cx="139" cy="21.5" r="3.8"/><circle cx="136" cy="17.5" r="3.8"/></g>' +
+      '<circle cx="141.2" cy="18.2" r="1.8" fill="#d96b84"/>' +
+      '<path d="M120 20 C124 28 131 32 136 30 C131 24 126 21 120 20Z" fill="#9c7a88" opacity=".75"/>' +
+      '<path d="M68 25 C64 33 58 36 53 34 C58 29 63 26 68 25Z" fill="#9c7a88" opacity=".75"/>' +
+      '</g></svg>';
+    var card = el('div', { class: 'secret-card' },
+      sprig,
+      label ? el('p', { class: 'label secret-label', text: label }) : null,
+      headTxt ? el('h2', { class: 'secret-title', id: 'secret-heading', text: headTxt }) : null,
+      noteTxt ? el('p', { class: 'secret-note', text: noteTxt }) : null,
+      closeBtn);
+    BDAY.ui.overlay.open('secret', {
+      returnTo: opener,
+      focus: closeBtn,
+      build: function (o) {
+        if (headTxt) o.setAttribute('aria-labelledby', 'secret-heading');
+        o.appendChild(el('div', { class: 'secret-page' }, card));
+      }
+    });
+  }
 
   /* ---- layout: measure the dock's final state in a hidden clone, then stand the lamp above it,
      its bulb at 30 % of the height on phones and 34 % on desktop when there is room ---- */
@@ -184,15 +219,20 @@
       replay = ui.tape('curtain.replay', 'replay');
       read = ui.tape('card.readAll', 'read-all', { variant: 'gaffer' });
       reply = c.replyLink ? ui.linkTape(c.from ? 'curtain.reply' : 'curtain.replyNoName', c.replyLink, 'reply') : null;
+      secretBtn = BDAY.t('curtain.secretOpen') ? ui.ghost('curtain.secretOpen', 'open-secret') : null;
+      if (secretBtn) secretBtn.classList.add('curtain-secret');
       relight = ui.ghost('curtain.relight', 'relight');
-      controls().forEach(function (b) { b.setAttribute('data-part', b === read ? 'read' : 'ctl'); });
+      controls().forEach(function (b) { b.setAttribute('data-part', b === read ? 'read' : b === secretBtn ? 'secret' : 'ctl'); });
       /* the gaffer row leaves the layout when it has nothing to hold (no cards and no reply link) */
       gaffers = el('div', { class: 'dock__row curtain-gaffers', hidden: !(offers(read) || reply) }, read, reply);
-      var acts = el('div', { class: 'curtain-acts' }, el('div', { class: 'dock__row' }, replay), gaffers, relight);
+      var subRow = el('div', { class: 'dock__row curtain-sub' }, secretBtn, relight);
+      var acts = el('div', { class: 'curtain-acts' }, el('div', { class: 'dock__row' }, replay), gaffers, subRow);
       ctx.dock.appendChild(bill);
       ctx.dock.appendChild(acts);
       ctx.action('replay', function () { BDAY.director.replay(); });
       ctx.action('relight', function () { BDAY.director.relight(); });
+      ctx.action('open-secret', function (el) { openSecret(el); });
+      BDAY.ui.onAction('close-secret', function () { BDAY.ui.overlay.close(); });
     },
     enter: function (ctx) {
       var rd = ctx.reduced;
@@ -241,7 +281,7 @@
       });
       ctx.at(4400, function () {
         ctx.phase('ghost');
-        [read, reply, relight].forEach(function (b) { if (b && offers(b)) reveal(b); });
+        [read, reply, secretBtn, relight].forEach(function (b) { if (b && offers(b)) reveal(b); });
         reveal(replay, { focus: true });
       });
     },

@@ -4,42 +4,42 @@
    stylesheet lives here. Scene CSS may only reference these tokens.
    ===================================================================== */
 :root{
-  /* ---- Palette: 6 named colours ------------------------------------ */
-  --c-midnight:#0B0D1B;   /* the room with the lights off: page bg, every shadow      */
-  --c-tungsten:#FFB25B;   /* every lamp: bulb halos, candle glow, live time, focus    */
-  --c-wick:#FFF1D6;       /* hottest light + paper: primary text, cue-card stock       */
-  --c-surprise:#E8577B;   /* the one painted thing: sign faces, glaze, candle stripes  */
-  --c-smoke:#9DA1BC;      /* stage directions, secondary text, cord, wire, smoke       */
-  --c-sky:#64AEEA;        /* their blue sky: confetti foil only, never text            */
+  /* ---- Palette: Velvet Rose & Candlelight -------------------------- */
+  --c-midnight:#130D14;   /* deep espresso-plum: page bg, every shadow                */
+  --c-tungsten:#F5C78E;   /* champagne gold: bulb halos, candle glow, live time       */
+  --c-wick:#FBF2E6;       /* warm ivory: primary text, cue-card stock                 */
+  --c-surprise:#D96B84;   /* dusty rose / berry: sign faces, glaze, candle stripes    */
+  --c-smoke:#B6A4B0;      /* muted mauve-gray: stage directions, secondary text       */
+  --c-sky:#9AB4E8;        /* moonlit periwinkle: confetti foil only, never text       */
 
   /* ---- Materials (objects in the room, not palette colours) -------- */
-  --c-tape:#ECE1C4;       /* masking tape = primary controls                           */
-  --c-gaffer:#24252F;     /* gaffer tape = secondary controls                          */
-  --c-ink:#1B1720;        /* marker ink on tape and cards                              */
-  --c-brass:#D9B480;      /* the cord pull                                             */
-  --c-frosting:#F6DDB8;   /* cake frosting in warm light                               */
-  --c-foil:#DEA852;       /* gold foil confetti: the sign's light caught in foil (canvas) */
-  --rgb-midnight:11,13,27;
-  --rgb-tungsten:255,178,91;
-  --rgb-wick:255,241,214;
-  --rgb-moon:120,146,230; /* moonlight fill through a window we never see              */
+  --c-tape:#F1E3CE;       /* warm vellum masking tape = primary controls              */
+  --c-gaffer:#261D27;     /* plum-charcoal gaffer tape = secondary controls           */
+  --c-ink:#21141C;        /* deep wine ink on tape and cards                          */
+  --c-brass:#DFBC8A;      /* antique brass cord pull                                  */
+  --c-frosting:#F8E1C8;   /* cake frosting in champagne light                         */
+  --c-foil:#E8C29B;       /* soft blush gold foil confetti (canvas)                   */
+  --rgb-midnight:19,13,20;
+  --rgb-tungsten:245,199,142;
+  --rgb-wick:251,242,230;
+  --rgb-moon:154,180,232; /* soft moonlit periwinkle fill                             */
 
-  /* ---- Type families ------------------------------------------------ */
-  --font-display:'Shrikhand', Georgia, 'Times New Roman', serif;            /* used exactly twice   */
-  --font-script:'Courier Prime', 'Courier New', Courier, monospace;          /* the screenplay voice */
-  --font-hand:'Shantell Sans', 'Chalkboard SE', 'Segoe Print', 'Comic Sans MS', system-ui, sans-serif; /* his hand */
-  --font-sign:'Bungee Hairline', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif;  /* canvas skeleton only */
-  --hand-axes:"INFM" 100, "BNCE" 30;
+  /* ---- Type families: Modern Editorial Romance --------------------- */
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;              /* used exactly twice   */
+  --font-script:'DM Mono', 'Courier New', Courier, monospace;                /* the screenplay voice */
+  --font-hand:'Caveat', 'Segoe Print', 'Chalkboard SE', cursive, sans-serif; /* warm handwritten     */
+  --font-sign:'Bungee Hairline', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif; /* canvas skeleton */
+  --hand-axes:normal;
 
   /* ---- Fluid type scale (min @360px → max @1440px) ------------------ */
   --step--2:clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);   /* 12 → 13px  chrome labels, counters   */
   --step--1:clamp(0.8125rem, 0.7812rem + 0.1389vw, 0.9062rem); /* 13 → 14.5px notes                    */
   --step-0:clamp(0.9812rem, 0.9292rem + 0.2315vw, 1.137rem);   /* 15.7 → 18.2px script lines, body     */
   --step-1:clamp(1.125rem, 1.042rem + 0.3704vw, 1.375rem);     /* 18 → 22px lead line, tape labels     */
-  --step-2:clamp(1.375rem, 1.208rem + 0.7407vw, 1.875rem);     /* 22 → 30px countdown, small cards     */
-  --step-3:clamp(1.625rem, 1.375rem + 1.111vw, 2.375rem);      /* 26 → 38px cue-card lettering         */
-  --step-display:clamp(3rem, 2.333rem + 2.963vw, 5rem);        /* 48 → 80px "Happy birthday," (peak)   */
-  --step-display-2:clamp(2.375rem, 1.833rem + 2.407vw, 4rem);  /* 38 → 64px curtain line               */
+  --step-2:clamp(1.5rem, 1.3rem + 0.8vw, 2.05rem);              /* 24 → 33px countdown, small cards     */
+  --step-3:clamp(2.05rem, 1.7rem + 1.4vw, 2.95rem);            /* 33 → 47px cue-card lettering (Caveat)*/
+  --step-display:clamp(3.1rem, 2.35rem + 3.1vw, 5.2rem);       /* 50 → 83px "Happy birthday," (peak)   */
+  --step-display-2:clamp(2.45rem, 1.85rem + 2.5vw, 4.1rem);    /* 39 → 66px curtain line               */
   --lh-tight:.9; --lh-snug:1.18; --lh-body:1.5;
   --track-caps:.14em;
 
@@ -60,7 +60,7 @@
   --sh-tape-lift:drop-shadow(0 9px 10px rgba(0,0,0,.6));
   --sh-tape-press:drop-shadow(0 3px 4px rgba(0,0,0,.6));
   --sh-card:0 22px 44px -14px rgba(0,0,0,.75), 0 2px 0 rgba(0,0,0,.25);
-  --glow-text:0 .05em .5em rgba(255,170,90,.38);
+  --glow-text:0 .05em .55em rgba(245,199,142,.42);
   --glow-lamp:0 0 18px rgba(var(--rgb-tungsten),.45);
   --focus-ring:2px solid var(--c-tungsten);
   --focus-ring-ink:2px solid var(--c-ink);  /* focus on paper (a cue card that scrolls), 15.8:1 on Wick */

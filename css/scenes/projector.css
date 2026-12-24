@@ -27,7 +27,13 @@
   background:var(--proj-black);box-shadow:var(--proj-glow);transform:var(--proj-keystone);transform-origin:50% 100%}
 .proj-frame::after{content:"";position:absolute;inset:0;background:var(--proj-vignette);mix-blend-mode:multiply;pointer-events:none}
 .proj-frame--title::after{background:var(--proj-falloff);mix-blend-mode:normal}
-.proj-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:var(--proj-sepia)}
+.proj-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:var(--proj-sepia);transform-origin:50% 50%}
+.proj-frame.is-active .proj-photo{animation:proj-breathe 9s ease-in-out infinite alternate}
+@keyframes proj-breathe{
+  from{transform:scale(1) translate3d(0,0,0)}
+  to{transform:scale(1.038) translate3d(0,-3px,0)}
+}
+@media (prefers-reduced-motion:reduce){ .proj-frame.is-active .proj-photo{animation:none} }
 
 /* slide 0: STARRING, her portrait (≤ 56 % of the frame), her name, like an opening credit. It is light on the wall,
    no mat and no ring: the lamp's warm hot spot behind the portrait, falling off to tungsten at the edges, and its
@@ -38,7 +44,8 @@
   background:radial-gradient(ellipse 72% 66% at 50% 46%, rgba(var(--rgb-wick), .32), rgba(var(--rgb-wick), .2) 45%, rgba(var(--rgb-tungsten), .15) 80%, rgba(var(--rgb-tungsten), .13) 100%);
   box-shadow:0 0 var(--sp-7) rgba(var(--rgb-tungsten), .24)}
 .proj-frame--title .proj-star{color:var(--c-wick)}
-.proj-portrait{flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:78%;max-height:56%;object-fit:contain;filter:var(--proj-sepia)}
+.proj-portrait{flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:78%;max-height:56%;object-fit:contain;filter:var(--proj-sepia);
+  border-radius:10px;border:1.5px solid rgba(var(--rgb-wick),.35);box-shadow:0 10px 28px rgba(0,0,0,.45), 0 0 22px rgba(217,107,132,.22)}
 .proj-name{max-width:100%;font:700 var(--step-2)/1.12 var(--font-script);letter-spacing:var(--track-caps);text-transform:uppercase;
   color:var(--c-wick);text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 .proj-frame--bare .proj-name{font-size:var(--step-3)}   /* no portrait: the name is the picture */

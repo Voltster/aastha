@@ -19,17 +19,17 @@
 window.BDAY_CONFIG = {
 
   /* ---------- 1. Who it's for --------------------------------------------- */
-  name: "Baabyy",        // her name, the way you'd write it in a sentence
-  nickname: "Baby",      // what you call her. "" = use her name instead
-  lights: "",            // what the sign spells at the big moment.
+  name: "Aastha",        // her name, the way you'd write it in a sentence
+  nickname: "Aastha",    // what you call her. "" = use her name instead
+  lights: "AASTHA ♥",    // what the sign spells at the big moment.
                          // "" = her name. Up to 20 letters; spaces allowed.
-                         // Examples: "BAABYY", "HBD BABY". Two words can wrap to two lines.
-  portrait: "assets/images/person.png",   // her picture for the "Starring" slide. "" = none
+                         // Examples: "AASTHA", "HBD AASTHA". Two words can wrap to two lines.
+  portrait: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg",   // her picture for the "Starring" slide. "" = none
 
   /* ---------- 2. Who it's from -------------------------------------------- */
-  from: "",              // your name. "" = your name is never shown anywhere
+  from: "",              // your name (e.g. "Rohit"). "" = your name is never shown anywhere
   replyLink: "",         // optional: a link she can tap at the very end to message you,
-                         // e.g. "https://wa.me/6281234567890". "" = no button
+                         // e.g. "https://wa.me/91XXXXXXXXXX". "" = no button
 
   /* ---------- 3. Dates and clocks ----------------------------------------- */
   birthdayDate: "",      // optional, written "YYYY-MM-DD", e.g. "2026-12-01".
@@ -51,9 +51,13 @@ window.BDAY_CONFIG = {
   // example line below, remove the // in front of it and change the file name.
   // To remove a photo, delete its line.
   photos: [
-    { src: "assets/images/photo1.jpg", caption: "" },
-    { src: "assets/images/photo2.jpg", caption: "" },
-    // { src: "assets/images/photo3.jpg", caption: "" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.00.49.jpeg", caption: "Still don’t know how you make every room stop and look.", music: "assets/audio/Dilruba Dilnasheen.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.00.50.jpeg", caption: "Brighter than every sparkler and diya put together.", music: "assets/audio/aaye_ho_meri_zindagi.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.01.32.jpeg", caption: "Effortlessly graceful — even when you don’t notice the camera.", music: "assets/audio/ek_dilruba.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.01.32 (1).jpeg", caption: "So much warmth and love in one single frame.", music: "assets/audio/meri_mehbuba.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.52.jpeg", caption: "Misty hills, green roads, and my favorite view right in front.", music: "assets/audio/tera_hone_laga_hun.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg", caption: "Double thumbs up for this smile every single time.", music: "assets/audio/romantic_h.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51 (1).jpeg", caption: "And proof you still look cute fast asleep on a train.", music: "assets/audio/saiyaara.mp3" }
   ],
 
   /* ---------- 6. Music ----------------------------------------------------- */
@@ -75,71 +79,50 @@ window.BDAY_CONFIG = {
   // No empty lines at all? Then the lines are grouped into cards of about 3.
   // Every word is shown exactly as you type it.
   message: `
-Today is...
-as beautiful as other days
+Today might look
+like just another day,
+softly waking up outside...
 
-but you realize
-another year has gone
-in a blink of the eyes
+until you pause and realize
+a whole new chapter
+just quietly began for you.
 
-however
-Do you know..?
-today is just special
-so special to you
+And out of every day in the year,
+this one is purely yours—
+made for warmth, laughter,
+and everything you love.
 
-that's why
-Let's make it...
-the best celebration ever
+So I put together this little room
+full of lights, music, and memories—
+a tiny piece of how special
+you are to me.
 
-and let me share...
-a piece of happiness to you
-I made all this...
-as a birthday present to you
+Thank you for every laugh,
+every late-night conversation,
+and the effortless way you make
+ordinary days feel brighter.
 
-I'm glad we met on zzz
-thanks for the friendship we made
-thanks for everything
+I hope this new year brings you
+calm mornings, wild dreams,
+and the courage to chase
+every single thing your heart wants.
 
-I wish you all the best
-May your life be at ease
-May all your wishes come true
+Never forget how bright you are,
+how deeply you're appreciated,
+and how lucky the world is
+to have you in it.
 
-Remember
-your ambitions
-you live as a free bird...
-flying in the blue sky
+Keep smiling the way you do—
+the kind that lights up a room
+before you even say a word.
 
-Now things are different...
-real story of your life
-is just about to begin
-indeed..
-
-but...
-don't worry
-
-because...
-God has your back
-
-and
-this year will be better
-and I hope
-you'll find...
-happiness along the way
-
-keep your spirit up
-enjoy every single moment...
-that you experience today
-
-fill it with your most beautiful smile
-and make it the best memory..
-
-lastly...
-I'd like to wish you one more time
-a very happy birthday babyy ❤️
+Happy birthday, Aastha ♥
+Make a wish, take your time,
+and let this year be your favorite one yet.
 `,
 
   /* ---------- 8. Analytics (optional) -------------------------------------- */
-  googleAnalyticsId: "G-8SQ2H9J48M",   // "" = no tracking script is loaded at all
+  googleAnalyticsId: "",   // "" = no tracking script is loaded at all
 
   /* ---------- 9. Every word on the screen ---------------------------------- */
   // Reword or translate anything below. Words in {curly braces} are filled in
@@ -166,16 +149,16 @@ a very happy birthday babyy ❤️
       timerLabel: "Time left until midnight"              // read aloud by screen readers
     },
     dark: {                                               // scene 1: the dark room
-      slug: "INT. A DARK ROOM — {time}",
+      slug: "INT. A QUIET ROOM — {time}",
       leadOfficial: "It’s officially your birthday, {name}.",   // first hour of the day
       leadToday: "It’s your birthday, {name}.",                 // later on the birthday
       leadDefault: "Happy birthday, {name}.",                   // any other time
-      line: "Every light in here is yours to turn on.",
+      line: "I saved a few lights just for you tonight.",
       cordLabel: "Pull for the lights",
       cordAria: "Pull the cord to turn on the lights",
       cordHint: "(A tap works too.)",
-      lightsUp: "(Lights up. It’s all for you.)",
-      midnight: "(You came at midnight. Of course you did.)",
+      lightsUp: "(There you are. It’s all for you.)",
+      midnight: "(Right at midnight. Perfect timing.)",
       playRecord: "Put the record on"
     },
     record: {                                             // scene 2: the record player
@@ -245,7 +228,12 @@ a very happy birthday babyy ❤️
       replay: "Start from the top",
       relight: "or light the candles again",
       reply: "Write back to {from}",
-      replyNoName: "Write back"
+      replyNoName: "Write back",
+      secretOpen: "One last surprise",
+      secretLabel: "P.S. — FOR {nickname}",
+      secretTitle: "Your real-world surprise awaits.",
+      secretNote: "Close this page and text me \"ready\" — there’s more waiting for you today. ♥",
+      secretClose: "Close"
     },
     rehearsal: {                                          // notes for YOU, only with ?preview
       heading: "REHEARSAL NOTES",

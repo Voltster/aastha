@@ -31,7 +31,24 @@
 /* the gaps leave room for the 6 px focus ring around a tilted tape, so a ring never touches the tape next to it */
 .scene-ui--curtain .curtain-acts{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);margin-top:var(--sp-2)}
 .scene-ui--curtain .curtain-gaffers{gap:var(--sp-4) var(--sp-5)}
+.scene-ui--curtain .curtain-sub{gap:var(--sp-1) var(--sp-4)}
+.scene-ui--curtain .curtain-secret{color:var(--c-tungsten);text-decoration-color:rgba(var(--rgb-tungsten),.55)}
+.scene-ui--curtain .curtain-secret:hover{color:var(--c-wick)}
 @media (min-width:760px){ .scene-ui--curtain .curtain-acts{gap:var(--sp-5)} }   /* wider tapes tilt further at their ends */
+
+/* ---- post-credit secret surprise overlay ---- */
+.overlay .secret-page{min-height:100%;display:grid;place-items:center;padding:var(--sp-5) 0}
+.overlay .secret-card{width:min(88vw, 460px);padding:clamp(28px,6vw,48px) clamp(24px,5.5vw,40px);border-radius:var(--r-card);
+  background:radial-gradient(120% 90% at 50% 0%, #FFF9F2, var(--c-wick) 60%, #F0DFCF);
+  box-shadow:var(--sh-card);color:var(--c-ink);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);transform:rotate(-1deg)}
+.overlay .secret-label{color:#6E5160}
+.overlay .secret-sprig{margin-bottom:-2px;opacity:.92}
+.overlay .secret-sprig svg{display:block}
+.overlay .secret-title{margin:0;font:italic 700 var(--step-2)/1.12 var(--font-display);font-variation-settings:"SOFT" 100, "WONK" 0;color:var(--c-ink);text-wrap:balance}
+.overlay .secret-note{margin:var(--sp-1) 0 var(--sp-2);font:700 var(--step-2)/1.25 var(--font-hand);color:#2D1B25;text-wrap:balance}
+.overlay .secret-card .ghost{color:#5E4252;text-decoration-color:rgba(94,66,82,.55)}
+.overlay .secret-card .ghost:hover{color:var(--c-ink)}
 
 /* short portrait phones (360 × 640): the bill and the ways forward close up so the ghost light keeps its room */
 @media (orientation:portrait) and (max-height:700px){

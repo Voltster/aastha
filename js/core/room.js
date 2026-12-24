@@ -44,9 +44,9 @@
     var y0 = wide ? 56 : 52, sag = wide ? Math.min(40, W * 0.022) : 15, s = wide ? 1.45 : 1, rnd = BDAY.util.rng(11);
     while (fest.firstChild) fest.removeChild(fest.firstChild);
     var defs = S('defs', null, S('radialGradient', { id: 'festoon-glow' },
-      S('stop', { offset: '0', 'stop-color': '#FFE7BF', 'stop-opacity': '.9' }),
-      S('stop', { offset: '.32', 'stop-color': '#FFB25B', 'stop-opacity': '.42' }),
-      S('stop', { offset: '1', 'stop-color': '#FFB25B', 'stop-opacity': '0' })));
+      S('stop', { offset: '0', 'stop-color': '#FBF0DC', 'stop-opacity': '.9' }),
+      S('stop', { offset: '.32', 'stop-color': '#F5C78E', 'stop-opacity': '.44' }),
+      S('stop', { offset: '1', 'stop-color': '#D96B84', 'stop-opacity': '0' })));
     var yAt = function (x) { var t = (x + 8) / (W + 16); return y0 + 4 * sag * t * (1 - t); };
     fest.appendChild(defs);
     fest.appendChild(S('path', { class: 'wire', d: 'M-8 ' + y0 + ' Q' + (W / 2) + ' ' + (y0 + 2 * sag) + ' ' + (W + 8) + ' ' + y0 }));
@@ -58,7 +58,7 @@
         S('ellipse', { class: 'glass', cx: x.toFixed(1), cy: cy.toFixed(1), rx: rx.toFixed(1), ry: ry.toFixed(1) }),
         S('g', { class: 'lit', style: '--d:' + Math.max(0, d * sc()).toFixed(3) + 's' },
           S('circle', { class: 'glow', cx: x.toFixed(1), cy: cy.toFixed(1), r: (15 * s).toFixed(1), fill: 'url(#festoon-glow)' }),
-          S('ellipse', { cx: x.toFixed(1), cy: cy.toFixed(1), rx: rx.toFixed(1), ry: ry.toFixed(1), fill: '#FFE3AE' })),
+          S('ellipse', { cx: x.toFixed(1), cy: cy.toFixed(1), rx: rx.toFixed(1), ry: ry.toFixed(1), fill: '#FBE6C4' })),
         S('ellipse', { class: 'glint', cx: (x - rx * 0.38).toFixed(1), cy: (cy - ry * 0.3).toFixed(1), rx: (0.9 * s).toFixed(1), ry: (1.7 * s).toFixed(1) })));
     }
   }

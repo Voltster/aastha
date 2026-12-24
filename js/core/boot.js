@@ -41,11 +41,11 @@
     var script = [c.name, c.nickname, c.from].join(' ');
     return [
       { spec: '400 100px "Bungee Hairline"', text: (c.lights || '') + 'H', family: 'Bungee Hairline' },
-      { spec: '400 1em "Courier Prime"', text: script, family: 'Courier Prime' },
-      { spec: '700 1em "Courier Prime"', text: script, family: 'Courier Prime' },
-      { spec: 'italic 400 1em "Courier Prime"', text: script, family: 'Courier Prime' },
-      { spec: '700 1em "Shantell Sans"', text: hand, family: 'Shantell Sans' },
-      { spec: '400 1em "Shrikhand"', text: words(['peak.title', 'curtain.title']), family: 'Shrikhand' }
+      { spec: '400 1em "DM Mono"', text: script, family: 'DM Mono' },
+      { spec: '500 1em "DM Mono"', text: script, family: 'DM Mono' },
+      { spec: 'italic 400 1em "DM Mono"', text: script, family: 'DM Mono' },
+      { spec: '700 1em "Caveat"', text: hand, family: 'Caveat' },
+      { spec: 'italic 700 1em "Fraunces"', text: words(['peak.title', 'curtain.title', 'curtain.secretTitle']), family: 'Fraunces' }
     ];
   }
   async function panels() {

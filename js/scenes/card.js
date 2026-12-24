@@ -285,7 +285,7 @@
     if (BDAY.fonts && BDAY.fonts.ready && typeof BDAY.fonts.ready.then === 'function') {
       BDAY.fonts.ready.then(function () { try { refit(); } catch (err) { U().fault('scene:card', err); } });
     }
-    ctx.listen(BDAY, 'fonts:late', function (d) { if (d && d.family === 'Shantell Sans') refit(); });
+    ctx.listen(BDAY, 'fonts:late', function (d) { if (d && d.family === 'Caveat') refit(); });
     /* ...and whenever her name is rebuilt at a new size (its face lands late, a resize): the deck stands by it */
     var shot = ctx.shot('table'), slot = shot && shot.querySelector('.shot-table__sign');
     if (slot && typeof window.ResizeObserver === 'function') {

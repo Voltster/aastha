@@ -66,7 +66,7 @@
     return out;
   }
   function artMarkup() {
-    var pink = tok('--c-surprise', '#E8577B'), frost = tok('--c-frosting', '#F6DDB8');
+    var pink = tok('--c-surprise', '#D96B84'), frost = tok('--c-frosting', '#F8E1C8');
     return '<defs>' +
       '<linearGradient id="cake-side" x1="0" x2="1"><stop offset="0" stop-color="#3E1D20"/><stop offset=".15" stop-color="#97563F"/>' +
         '<stop offset=".5" stop-color="#E3A27A"/><stop offset=".85" stop-color="#97563F"/><stop offset="1" stop-color="#3E1D20"/></linearGradient>' +
@@ -74,8 +74,8 @@
         '<stop offset=".38" stop-color="#FFD9A6" stop-opacity="0"/><stop offset="1" stop-color="#1A0D10" stop-opacity=".38"/></linearGradient>' +
       '<radialGradient id="cake-top" cx=".5" cy="-.1" r="1.1"><stop offset="0" stop-color="#FFF6E2"/><stop offset=".55" stop-color="' + frost + '"/>' +
         '<stop offset="1" stop-color="#D39A70"/></radialGradient>' +
-      '<linearGradient id="cake-glaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9AB2"/><stop offset=".35" stop-color="' + pink + '"/>' +
-        '<stop offset="1" stop-color="#A8304F"/></linearGradient>' +
+      '<linearGradient id="cake-glaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A7B8"/><stop offset=".35" stop-color="' + pink + '"/>' +
+        '<stop offset="1" stop-color="#9A3650"/></linearGradient>' +
       '<linearGradient id="cake-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E0BD"/><stop offset="1" stop-color="#A88A6C"/></linearGradient>' +
       '<linearGradient id="cake-stem" x1="0" x2="1"><stop offset="0" stop-color="#2E2024"/><stop offset=".5" stop-color="#8A6A58"/><stop offset="1" stop-color="#2E2024"/></linearGradient>' +
       '<linearGradient id="cake-round" x1="0" x2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".42"/><stop offset=".3" stop-color="#FFF" stop-opacity="0"/>' +
@@ -107,10 +107,10 @@
     '<path d="M14 30H80L74 42H8Z" fill="#6A4E86"/><path d="M14 30H80L79 32H13Z" fill="#8A6CA6" opacity=".8"/>' +
     '<path d="M8 42H74V56H8Z" fill="#4C3766"/><path d="M74 42 80 30V44L74 56Z" fill="#33244A"/>' +
     '<rect x="10" y="45" width="62" height="7.5" fill="#7A4A3A"/>' +
-    '<path d="M10 45.6H72" stroke="#FFB25B" stroke-width="1.3"/>' +
+    '<path d="M10 45.6H72" stroke="#F5C78E" stroke-width="1.3"/>' +
     '<path d="M10 49h62" stroke="#4A2A22" stroke-width=".9" stroke-dasharray="1.4 1.8"/>' +
-    '<path d="M31 32H58L55 40H28Z" fill="#FFF1D6"/>' +
-    '<path d="M43 32.9c2.2 2.3 2.7 4.3.7 6.3-2-.5-3.1-2.1-.7-6.3Z" fill="#E8577B"/></g></svg>';
+    '<path d="M31 32H58L55 40H28Z" fill="#FBF2E6"/>' +
+    '<path d="M43 32.9c2.2 2.3 2.7 4.3.7 6.3-2-.5-3.1-2.1-.7-6.3Z" fill="#D96B84"/></g></svg>';
 
   /* ---- candles: plain twisted candles in a gentle arc, or one number candle per digit ---- */
   function spacing(n, digit) {

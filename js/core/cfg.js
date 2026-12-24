@@ -105,8 +105,8 @@
   }
   function photos(list, p) {
     var src = (Array.isArray(list) ? list : []).map(function (e) {
-      if (typeof e === 'string') return { src: e.trim(), caption: '' };
-      return e && typeof e === 'object' ? { src: str(e.src).trim(), caption: str(e.caption).trim() } : null;
+      if (typeof e === 'string') return { src: e.trim(), caption: '', music: '' };
+      return e && typeof e === 'object' ? { src: str(e.src).trim(), caption: str(e.caption).trim(), music: str(e.music).trim() } : null;
     }).filter(function (e) { return e && e.src; });
     var n = p.photos != null ? Math.max(0, Math.min(12, p.photos)) : null;
     if (p.shapes) return shapes(n === null ? 8 : n);
@@ -291,7 +291,7 @@
      decodes one slide ahead into its own two slots. */
   var items = [], portraitItem = null;
   function loadItem(e, noteKey) {
-    var it = { src: e.src, caption: e.caption || '', status: 'loading', entry: null, fail: noop };
+    var it = { src: e.src, caption: e.caption || '', music: e.music || '', status: 'loading', entry: null, fail: noop };
     it.promise = new Promise(function (resolve) {
       var img = new Image();
       var fail = function () {
@@ -306,7 +306,7 @@
         if (it.status !== 'loading') { resolve(); return; }
         if (!w || !h) { fail(); return; }
         it.status = 'ok';
-        it.entry = { src: e.src, caption: it.caption, w: w, h: h, ratio: w / h };
+        it.entry = { src: e.src, caption: it.caption, music: it.music, w: w, h: h, ratio: w / h };
         resolve();
       };
       img.onerror = function () { img.onload = img.onerror = null; img = null; fail(); };

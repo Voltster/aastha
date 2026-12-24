@@ -296,14 +296,51 @@
       ctx.after(rd ? 0 : Math.max(0, 150 - (BDAY.clock.now() - t0)), function () { swap(ctx, res, old); });
     }, function (err) { ctx.cancel(keepId); changing = false; U().fault('scene:projector', err); });
   }
+  /* ---- 6 distinct cinematic transitions so every photo of Aastha enters differently ---- */
+  function revealFrame(f, to, rd) {
+    if (!f) return Promise.resolve();
+    if (f.getAnimations) f.getAnimations().forEach(function (a) { a.cancel(); });
+    f.style.opacity = '1';
+    if (rd || to <= 0) return fade(f, 1, rd ? 200 : 320);
+    var mode = (to - 1) % 6, kf;
+    if (mode === 0) {
+      /* Cinema Zoom-In */
+      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) scale(1.08)' },
+            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) scale(1)' }];
+    } else if (mode === 1) {
+      /* Silk Slide Left */
+      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateX(46px) rotate(1.8deg)' },
+            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateX(0) rotate(0deg)' }];
+    } else if (mode === 2) {
+      /* Blossom Iris Reveal */
+      kf = [{ opacity: 0, clipPath: 'circle(8% at 50% 50%)', transform: 'perspective(900px) rotateX(3deg) scale(.96)' },
+            { opacity: 1, clipPath: 'circle(100% at 50% 50%)', transform: 'perspective(900px) rotateX(3deg) scale(1)' }];
+    } else if (mode === 3) {
+      /* Warm Polaroid Drop */
+      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateY(-38px) rotate(-2.5deg) scale(1.03)' },
+            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateY(0) rotate(0deg) scale(1)' }];
+    } else if (mode === 4) {
+      /* Silk Slide Right */
+      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateX(-46px) rotate(-1.8deg)' },
+            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateX(0) rotate(0deg)' }];
+    } else {
+      /* Soft Dream Focus */
+      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateY(22px) scale(.93)' },
+            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateY(0) scale(1)' }];
+    }
+    return U().animate(f, kf, { ms: 620, fill: 'backwards', reduced: 'run', easing: U().EASE.out });
+  }
   function swap(ctx, res, old) {
     var rd = ctx.reduced, N = count(), f = res.to ? res.slot.el : title;
     k = res.to;
     place(f, res.to ? res.slot.ratio : TITLE_R);
     if (res.to) res.slot.img.alt = res.e.caption || BDAY.t('projector.photoAlt', { n: k, total: N }) || '';
-    if (old && old !== f) fade(old, 0, rd ? 200 : 0);
-    fade(f, 1, rd ? 200 : 250);
-    if (!rd) light(1, 250);
+    if (res.to && res.e && res.e.music) BDAY.audio.playTrack(res.e.music);
+    else if (res.to === 0) BDAY.audio.restoreMain();
+    if (old && old !== f) { old.classList.remove('is-active'); fade(old, 0, rd ? 200 : 0); }
+    f.classList.add('is-active');
+    revealFrame(f, res.to, rd);
+    if (!rd) light(1, 320);
     shown = f;
     expose(f);
     ctx.phase('slide-' + k);
@@ -436,7 +473,7 @@
       });
       ctx.at(1200, function () { sync(ctx, true); prefetch(ctx); });
     },
-    exit: function () { stopDust(); changing = false; },
+    exit: function () { stopDust(); changing = false; BDAY.audio.restoreMain(); },
     resize: function (ctx) {
       if (!geo) return;
       layout(ctx);

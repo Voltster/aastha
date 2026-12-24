@@ -18,25 +18,85 @@ p{margin:0}
 .room{position:fixed;inset:0;z-index:var(--z-room);overflow:hidden;background:var(--c-midnight);pointer-events:none}
 .room > *{position:absolute;inset:0;transition:opacity var(--t-light) var(--ease-inout)}
 .room.is-shifting > *{will-change:opacity}
-.room__base{background:radial-gradient(90% 60% at 50% 118%, #04050a, transparent 70%),
-  linear-gradient(#0c0f20, var(--c-midnight) 55%, #080913)}
+.room__base{background:radial-gradient(90% 60% at 50% 118%, #09050a, transparent 70%),
+  radial-gradient(70% 50% at 80% 18%, rgba(217,107,132,.07), transparent 65%),
+  linear-gradient(#1a101b, var(--c-midnight) 55%, #0e0810)}
+/* Subtle ambient bokeh motes — pure opacity/transform, pauses under reduced motion */
+.room__bokeh{position:absolute;inset:0;pointer-events:none;opacity:calc(.28 + var(--l-moon,.95) * .32 + var(--l-warm,0) * .2)}
+.room__bokeh b{position:absolute;border-radius:50%;will-change:transform,opacity;
+  background:radial-gradient(circle, rgba(251,242,230,.55) 0%, rgba(245,199,142,.28) 38%, rgba(217,107,132,0) 72%);
+  animation:bokeh-drift 18s ease-in-out infinite alternate}
+.room__bokeh b:nth-child(1){width:7px;height:7px;left:14%;top:22%;animation-duration:15s;animation-delay:-2s}
+.room__bokeh b:nth-child(2){width:5px;height:5px;left:82%;top:28%;animation-duration:19s;animation-delay:-7s;
+  background:radial-gradient(circle, rgba(251,242,230,.48) 0%, rgba(217,107,132,.32) 40%, rgba(217,107,132,0) 74%)}
+.room__bokeh b:nth-child(3){width:10px;height:10px;left:26%;top:64%;opacity:.45;animation-duration:23s;animation-delay:-4s}
+.room__bokeh b:nth-child(4){width:4px;height:4px;left:70%;top:72%;animation-duration:14s;animation-delay:-11s}
+.room__bokeh b:nth-child(5){width:6px;height:6px;left:48%;top:18%;opacity:.55;animation-duration:21s;animation-delay:-9s}
+.room__bokeh b:nth-child(6){width:8px;height:8px;left:88%;top:58%;opacity:.38;animation-duration:17s;animation-delay:-3s;
+  background:radial-gradient(circle, rgba(251,242,230,.45) 0%, rgba(217,107,132,.26) 40%, rgba(217,107,132,0) 74%)}
+.room__bokeh b:nth-child(7){width:5px;height:5px;left:8%;top:78%;animation-duration:20s;animation-delay:-13s}
+.room__bokeh b:nth-child(8){width:6px;height:6px;left:58%;top:84%;opacity:.4;animation-duration:16s;animation-delay:-5s}
+@keyframes bokeh-drift{
+  0%{transform:translate3d(0,0,0) scale(.92);opacity:.28}
+  50%{opacity:.78}
+  100%{transform:translate3d(14px,-26px,0) scale(1.12);opacity:.36}
+}
+@media (prefers-reduced-motion:reduce){ .room__bokeh b{animation:none;opacity:.32} }
+
+/* ---------- Cherry blossom petals (sakura) drifting gently across the room ---------- */
+.petals{position:fixed;inset:0;z-index:calc(var(--z-room) + 2);overflow:hidden;pointer-events:none;
+  opacity:calc(.25 + var(--l-moon,.95) * .45 + var(--l-warm,0) * .3 + var(--l-spot,0) * .25);
+  transition:opacity var(--t-light) var(--ease-inout)}
+.petals i{position:absolute;top:-40px;display:block;width:14px;height:18px;will-change:transform,opacity;
+  border-radius:150% 0 150% 0;
+  background:radial-gradient(circle at 30% 30%, #FFF4F6 0%, #F5B8C8 55%, #D96B84 100%);
+  box-shadow:0 0 8px rgba(245,184,200,.25);
+  animation:petal-fall var(--pd,14s) linear var(--pdelay,0s) infinite}
+.petals i::after{content:"";position:absolute;right:1px;top:1px;width:4px;height:4px;border-radius:50%;
+  background:rgba(255,248,244,.55);opacity:.6}
+.petals i:nth-child(even){border-radius:0 150% 0 150%;
+  background:radial-gradient(circle at 70% 30%, #FFF8F4 0%, #F2CAD4 58%, #E08AA0 100%)}
+.petals i:nth-child(3n){width:10px;height:13px;opacity:.75}
+.petals i:nth-child(4n){width:16px;height:21px;opacity:.65}
+.petals i:nth-child(1){left:4%;--pd:15s;--pdelay:-2s;--px:75px;--pr:260deg}
+.petals i:nth-child(2){left:12%;--pd:19s;--pdelay:-9s;--px:-55px;--pr:-310deg}
+.petals i:nth-child(3){left:21%;--pd:13s;--pdelay:-5s;--px:90px;--pr:220deg}
+.petals i:nth-child(4){left:30%;--pd:21s;--pdelay:-14s;--px:-70px;--pr:340deg}
+.petals i:nth-child(5){left:39%;--pd:16s;--pdelay:-3s;--px:60px;--pr:-240deg}
+.petals i:nth-child(6){left:47%;--pd:20s;--pdelay:-11s;--px:-80px;--pr:290deg}
+.petals i:nth-child(7){left:56%;--pd:14s;--pdelay:-7s;--px:85px;--pr:-260deg}
+.petals i:nth-child(8){left:64%;--pd:18s;--pdelay:-1s;--px:-50px;--pr:315deg}
+.petals i:nth-child(9){left:73%;--pd:16s;--pdelay:-12s;--px:65px;--pr:-200deg}
+.petals i:nth-child(10){left:81%;--pd:22s;--pdelay:-6s;--px:-90px;--pr:280deg}
+.petals i:nth-child(11){left:88%;--pd:15s;--pdelay:-10s;--px:50px;--pr:-330deg}
+.petals i:nth-child(12){left:94%;--pd:17s;--pdelay:-4s;--px:-70px;--pr:245deg}
+.petals i:nth-child(13){left:26%;--pd:23s;--pdelay:-16s;--px:110px;--pr:360deg}
+.petals i:nth-child(14){left:69%;--pd:19s;--pdelay:-8s;--px:-95px;--pr:-280deg}
+@keyframes petal-fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg) rotateY(0deg);opacity:0}
+  10%{opacity:.85}
+  50%{transform:translate3d(calc(var(--px,60px) * .5),52vh,0) rotate(calc(var(--pr,240deg) * .5)) rotateY(180deg);opacity:.78}
+  88%{opacity:.72}
+  100%{transform:translate3d(var(--px,60px),108vh,0) rotate(var(--pr,240deg)) rotateY(360deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){ .petals{display:none} }
 .room__moon{opacity:var(--l-moon,.95)}
 .room__moon .pane-set{position:absolute;left:var(--moon-x,36%);top:var(--moon-y,10%);width:var(--moon-w,48%);height:var(--moon-h,32%);
   display:grid;grid-template:1fr 1fr / 1fr 1fr;gap:clamp(6px,1.2vw,12px);transform:skewY(-9deg) skewX(-14deg);filter:blur(7px)}
 .room__moon .pane-set i{background:linear-gradient(160deg, rgba(var(--rgb-moon),.22), rgba(var(--rgb-moon),.10));border-radius:2px}
-.room__warm{opacity:var(--l-warm,0);background:radial-gradient(90% 55% at 50% 0%, rgba(255,170,90,.24), rgba(255,150,70,.06) 60%, transparent 85%)}
+.room__warm{opacity:var(--l-warm,0);background:radial-gradient(90% 55% at 50% 0%, rgba(245,199,142,.24), rgba(217,107,132,.07) 60%, transparent 85%)}
 .room__candle{opacity:var(--l-candle,0);background:radial-gradient(var(--candle-r,48vmax) circle at var(--candle-x,50%) var(--candle-y,62%),
-  rgba(255,178,91,.30), rgba(255,150,70,.10) 40%, transparent 70%)}
+  rgba(245,199,142,.32), rgba(217,107,132,.10) 40%, transparent 70%)}
 .room__spill{opacity:var(--l-spill,0);mix-blend-mode:screen;background:radial-gradient(var(--spill-rx,80vw) var(--spill-ry,30vh) at var(--spill-x,50%) var(--spill-y,36%),
-  rgba(255,168,84,.26), rgba(255,150,70,.10) 45%, rgba(255,140,60,.03) 72%, transparent)}
+  rgba(245,199,142,.26), rgba(217,107,132,.10) 45%, rgba(245,199,142,.03) 72%, transparent)}
 .room__spot{opacity:var(--l-spot,0);background:radial-gradient(var(--spot-r,62vmin) circle at var(--spot-x,50%) var(--spot-y,46%),
   rgba(var(--rgb-wick),.15), rgba(var(--rgb-wick),.05) 55%, transparent 72%)}
 
 /* String lights (SVG built by room.js) */
 .festoon{position:absolute;z-index:var(--z-festoon);left:0;top:env(safe-area-inset-top);width:100%;height:170px;overflow:visible}
-.festoon .wire{fill:none;stroke:#2c3044;stroke-width:1.6}
-.festoon .cap{fill:#262a3a}
-.festoon .glass{fill:#151a2e;stroke:rgba(var(--rgb-moon),.35);stroke-width:.8}
+.festoon .wire{fill:none;stroke:#3c2c38;stroke-width:1.6}
+.festoon .cap{fill:#332530}
+.festoon .glass{fill:#221622;stroke:rgba(var(--rgb-moon),.35);stroke-width:.8}
 .festoon .glint{fill:rgba(var(--rgb-moon),.55)}
 .festoon .lit{opacity:var(--l-festoon,0);transition:opacity var(--t-base) var(--ease-out)}
 .festoon.is-flicker .lit{animation:flick .5s steps(4,end) both;animation-delay:var(--d,0s)}
@@ -107,7 +167,7 @@ html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play
   min-width:0;overflow:hidden;text-overflow:ellipsis}   /* a long translation truncates, never collides */
 .music-toggle{max-width:58vw;display:inline-flex;align-items:center;gap:.6em;min-height:44px;margin-right:-6px;padding:0 6px 0 10px;border:0;border-radius:var(--r-focus);background:none;cursor:pointer;
   font:400 var(--step--2)/1 var(--font-script);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--c-smoke);white-space:nowrap;transition:color var(--t-fast)}
-.music-toggle__disc{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(157,161,188,.5);
+.music-toggle__disc{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(182,164,176,.5);
   background:radial-gradient(circle, var(--c-surprise) 0 16%, #111 18% 30%, #2a2a33 32% 34%, #111 36% 60%, #2a2a33 62% 64%, #111 66%);
   animation:disc-spin 1.8s linear infinite}
 .music-toggle[data-state="paused"] .music-toggle__disc{animation-play-state:paused}
@@ -141,9 +201,9 @@ html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play
 .caption{font:700 var(--step-1)/1.22 var(--font-hand);font-variation-settings:var(--hand-axes);color:var(--c-wick);text-align:center;text-wrap:balance}
 
 /* The display face, used exactly twice */
-.display{margin:0;font:400 var(--step-display)/var(--lh-tight) var(--font-display);letter-spacing:-.005em;color:var(--c-wick);text-align:center;
-  -webkit-text-stroke:.13em var(--c-midnight);paint-order:stroke fill;text-shadow:var(--glow-text);transform:rotate(-4deg)}
-.display--curtain{font-size:var(--step-display-2);transform:rotate(-3deg)}
+.display{margin:0;font:italic 700 var(--step-display)/var(--lh-tight) var(--font-display);font-variation-settings:"SOFT" 100, "WONK" 0;letter-spacing:-.015em;color:var(--c-wick);text-align:center;
+  -webkit-text-stroke:.11em var(--c-midnight);paint-order:stroke fill;text-shadow:var(--glow-text);transform:rotate(-3deg)}
+.display--curtain{font-size:var(--step-display-2);transform:rotate(-2deg)}
 
 /* ---------- Controls: masking tape (primary) ---------- */
 .tape{--tilt:-2deg;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
@@ -175,7 +235,7 @@ html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play
 
 /* Ghost (tertiary): a line of script you can tap */
 .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4em .7em;border:0;border-radius:var(--r-focus);background:none;cursor:pointer;
-  font:italic 400 var(--step-0)/1.2 var(--font-script);color:var(--c-smoke);text-decoration:underline dotted rgba(157,161,188,.65);
+  font:italic 400 var(--step-0)/1.2 var(--font-script);color:var(--c-smoke);text-decoration:underline dotted rgba(182,164,176,.65);
   text-decoration-thickness:1px;text-underline-offset:.3em;transition:color var(--t-fast), text-decoration-color var(--t-fast)}
 @media (hover:hover){ .ghost:hover{color:var(--c-wick);text-decoration-color:var(--c-tungsten)} }
 .ghost.is-hover{color:var(--c-wick);text-decoration-color:var(--c-tungsten)}
@@ -187,8 +247,8 @@ html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play
   width:min(86vw, 520px);min-height:min(46vh, 400px);max-height:min(58vh, 520px);
   min-height:min(46dvh, 400px);max-height:min(58dvh, 520px);overflow-y:auto;
   padding:clamp(22px,5.5vw,40px) clamp(20px,5vw,44px);border-radius:var(--r-card);
-  background:linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,0) 30%),
-    radial-gradient(120% 90% at 50% 0%, #FFF7E6, var(--c-wick) 58%, #F0DDBA);
+  background:linear-gradient(rgba(255,255,255,.38), rgba(255,255,255,0) 30%),
+    radial-gradient(120% 90% at 50% 0%, #FFF9F2, var(--c-wick) 58%, #F0DFCF);
   box-shadow:var(--sh-card);color:var(--c-ink);text-align:center;transform:rotate(var(--tilt));
   font:700 var(--step-3)/var(--lh-snug) var(--font-hand);font-variation-settings:var(--hand-axes)}
 .cue-card p{margin:0;text-wrap:balance;overflow-wrap:anywhere}

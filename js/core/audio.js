@@ -5,6 +5,7 @@
   var noop = function () {};
   var el = null, ctx = null, state = 'idle', userPaused = false, unlocked = false, silentDone = false;
   var fade = null, silenceToken = 0, everPlayed = false, wasPlaying = false, warned = {};
+  var activeSrc = '', trackToken = 0, mainSavedT = 0;
   var A = {};
 
   function M() { return (BDAY.cfg && BDAY.cfg.music) || { src: '', volume: 1, beat: 0.673 }; }
@@ -100,17 +101,23 @@
       el.setAttribute('aria-hidden', 'true');
       el.addEventListener('error', function () {
         if (state === 'missing') return;
+        if (activeSrc && activeSrc !== M().src) {
+          warnOnce('track:' + activeSrc, 'failed to load');
+          return;
+        }
         BDAY.notes.add('musicFailed', { file: src });
         try { el.pause(); } catch (e) { /* ignore */ }
         setState('missing');
       });
       el.addEventListener('loadedmetadata', function () {
+        if (activeSrc && activeSrc !== M().src) return;
         var len = M().songLength;
         if (typeof len === 'number' && isFinite(el.duration) && Math.abs(el.duration - len) > 0.75) {
           BDAY.notes.add('songSync', { seconds: len });
         }
       });
       el.addEventListener('timeupdate', function () { BDAY.state.song = { state: state, t: songT() }; });
+      activeSrc = src;
       el.src = src;
       document.body.appendChild(el);
       el.volume = 0.5;
@@ -188,6 +195,47 @@
     setVol(level * M().volume);
     return playEl(true).then(settle);
   };
+  /* Smoothly switch the playing track (used for per-photo songs in the projector scene). */
+  A.playTrack = function (src, o) {
+    if (!el || state === 'missing' || !src) return Promise.resolve(false);
+    o = o || {};
+    var targetSrc = String(src).trim();
+    if (!targetSrc || targetSrc === activeSrc) {
+      if (state !== 'playing' && !userPaused) return A.resume();
+      return Promise.resolve(state === 'playing');
+    }
+    var mainSrc = M().src;
+    if (activeSrc === mainSrc) mainSavedT = el.currentTime || 0;
+    var my = ++trackToken, fadeMs = o.ms == null ? 360 : Math.max(0, +o.ms);
+    var vol = M().volume, shouldPlay = !userPaused && (o.forcePlay || everPlayed || state === 'playing' || state === 'hushed');
+    var swapNow = function () {
+      if (my !== trackToken || !el) return false;
+      activeSrc = targetSrc;
+      try {
+        el.pause();
+        el.src = targetSrc;
+        el.currentTime = o.fromSec != null ? +o.fromSec : 0;
+      } catch (e) { /* ignore */ }
+      if (!shouldPlay) return false;
+      setVol(BDAY.env.volumeLocked ? vol : 0);
+      return playEl(true).then(function (ok) {
+        if (my !== trackToken) return false;
+        settle(ok);
+        if (ok && !BDAY.env.volumeLocked) return fadeTo(vol, Math.max(250, fadeMs)).then(function () { return true; });
+        return ok;
+      });
+    };
+    if (!BDAY.env.volumeLocked && fadeMs > 0 && state === 'playing' && !el.paused) {
+      return fadeTo(0, fadeMs).then(swapNow);
+    }
+    return Promise.resolve(swapNow());
+  };
+  /* Switch back to the main birthday song (hbd.mp3) so cake + peak beat sync stay accurate. */
+  A.restoreMain = function (fromSec) {
+    var mainSrc = M().src;
+    if (!mainSrc || activeSrc === mainSrc) return Promise.resolve(true);
+    return A.playTrack(mainSrc, { fromSec: fromSec != null ? fromSec : mainSavedT || 0, ms: 380 });
+  };
   A.seek = function (sec) {
     if (!el || state === 'missing') return Promise.resolve(false);
     return new Promise(function (resolve) {
@@ -235,12 +283,19 @@
   };
   A.reset = function () {
     silenceToken++;
+    trackToken++;
+    mainSavedT = 0;
     stopFade();
     userPaused = false;
     everPlayed = false;
     wasPlaying = false;
     if (el) {
-      try { el.pause(); el.currentTime = 0; } catch (e) { /* ignore */ }
+      var mainSrc = M().src;
+      try {
+        el.pause();
+        if (mainSrc && activeSrc !== mainSrc) { activeSrc = mainSrc; el.src = mainSrc; }
+        el.currentTime = 0;
+      } catch (e) { /* ignore */ }
       setVol(M().volume);
     }
     setState(state === 'missing' ? 'missing' : 'idle');

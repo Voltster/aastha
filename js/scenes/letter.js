@@ -129,13 +129,13 @@
       var hang = o.hang ? Math.round(size * o.hang * s) : 0, lines = o.track ? [t] : wrap(x, t, inner - hang);
       list.push({ font: x.font, lines: lines, lh: Math.round(size * lh * s), gap: Math.round(gap * s), track: o.track ? size * o.track * s : 0, hang: hang });
     };
-    add('700 {px} ' + script, 32, W.heading, 1.3, 0, { upper: true, track: 0.14 });
+    add('500 {px} ' + script, 30, W.heading, 1.3, 0, { upper: true, track: 0.14 });
     W.stanzas.forEach(function (lines, i) {
-      var last = i === W.stanzas.length - 1, size = last ? 64 : 50;     // step-2, and step-3 for the last stanza
-      lines.forEach(function (l, j) { add('700 {px} ' + hand, size, l, last ? 1.22 : 1.28, j ? 0 : i ? size * 1.1 : 80, { hang: 0.8 }); });
+      var last = i === W.stanzas.length - 1, size = last ? 76 : 62;     // Caveat runs visually lighter/smaller than Shantell Sans
+      lines.forEach(function (l, j) { add('700 {px} ' + hand, size, l, last ? 1.18 : 1.24, j ? 0 : i ? size * 0.95 : 72, { hang: 0.7 }); });
     });
-    add('700 {px} ' + hand, 50, W.signoff, 1.28, 55);
-    add('italic 400 {px} ' + script, 32, W.stamp, 1.4, 48);
+    add('700 {px} ' + hand, 62, W.signoff, 1.24, 52);
+    add('italic 400 {px} ' + script, 30, W.stamp, 1.4, 48);
     return list;
   }
   function measure(list) {
@@ -211,9 +211,9 @@
     btn.setAttribute('aria-disabled', 'true');
     var W = v.words;
     Promise.all([
-      BDAY.fonts.load('700 1em "Shantell Sans"', plain(W)),
-      BDAY.fonts.load('700 1em "Courier Prime"', W.heading || ''),
-      BDAY.fonts.load('italic 400 1em "Courier Prime"', W.stamp || '')
+      BDAY.fonts.load('700 1em "Caveat"', plain(W)),
+      BDAY.fonts.load('500 1em "DM Mono"', W.heading || ''),
+      BDAY.fonts.load('italic 400 1em "DM Mono"', W.stamp || '')
     ]).then(function () {
       if (view !== v) return null;                       // closed meanwhile: nothing to show
       var cv = draw(W);
