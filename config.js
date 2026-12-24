@@ -24,7 +24,7 @@ window.BDAY_CONFIG = {
   lights: "AASTHA ♥",    // what the sign spells at the big moment.
                          // "" = her name. Up to 20 letters; spaces allowed.
                          // Examples: "AASTHA", "HBD AASTHA". Two words can wrap to two lines.
-  portrait: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg",   // her picture for the "Starring" slide. "" = none
+  portrait: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg",   // her picture for the scrapbook title page. "" = none
 
   /* ---------- 2. Who it's from -------------------------------------------- */
   from: "",              // your name (e.g. "Rohit"). "" = your name is never shown anywhere
@@ -45,17 +45,17 @@ window.BDAY_CONFIG = {
   candles: 5,            // how many plain candles when age is null (1 to 9)
 
   /* ---------- 5. Photos (1 to 12, any shape) ------------------------------- */
-  // Every photo is shown whole, never cropped. "caption" is optional: "" = none.
-  // Only photo1.jpg and photo2.jpg are listed: photo3.jpg to photo5.jpg in the
-  // folder are copies of them. To add a photo, put it in assets/images, copy the
-  // example line below, remove the // in front of it and change the file name.
+  // The scrapbook shows each photo whole. Leave "caption" empty to omit it.
+  // The cover crops photos 3 and 6 into prints, falling back to 1 and 2.
+  // When reordering them, update ui.dark.leftNote and ui.dark.rightNote too.
+  // For a new photo, copy a row and change the file name, caption and music.
   // To remove a photo, delete its line.
   photos: [
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.00.49.jpeg", caption: "Still don’t know how you make every room stop and look.", music: "assets/audio/Dilruba Dilnasheen.mp3" },
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.00.50.jpeg", caption: "Brighter than every sparkler and diya put together.", music: "assets/audio/aaye_ho_meri_zindagi.mp3" },
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.01.32.jpeg", caption: "Effortlessly graceful — even when you don’t notice the camera.", music: "assets/audio/ek_dilruba.mp3" },
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.01.32 (1).jpeg", caption: "So much warmth and love in one single frame.", music: "assets/audio/meri_mehbuba.mp3" },
-    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.52.jpeg", caption: "Misty hills, green roads, and my favorite view right in front.", music: "assets/audio/tera_hone_laga_hun.mp3" },
+    { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.52.jpeg", caption: "Misty hills, green roads, and my favourite view right in front.", music: "assets/audio/tera_hone_laga_hun.mp3" },
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg", caption: "Double thumbs up for this smile every single time.", music: "assets/audio/romantic_h.mp3" },
     { src: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51 (1).jpeg", caption: "And proof you still look cute fast asleep on a train.", music: "assets/audio/saiyaara.mp3" }
   ],
@@ -79,20 +79,22 @@ window.BDAY_CONFIG = {
   // No empty lines at all? Then the lines are grouped into cards of about 3.
   // Every word is shown exactly as you type it.
   message: `
-Today might look
-like just another day,
-softly waking up outside...
+Aastha, I tried to pick
+just one favourite photo of you.
 
-until you pause and realize
-a whole new chapter
-just quietly began for you.
+Then I saw the one with the lights.
+And the one in the hills.
+And yes, even the one
+where you fell asleep on the train.
 
-And out of every day in the year,
+So you get all of them.
+
+Of all the days in the year,
 this one is purely yours—
 made for warmth, laughter,
 and everything you love.
 
-So I put together this little room
+I put together this little room
 full of lights, music, and memories—
 a tiny piece of how special
 you are to me.
@@ -112,13 +114,14 @@ how deeply you're appreciated,
 and how lucky the world is
 to have you in it.
 
-Keep smiling the way you do—
-the kind that lights up a room
-before you even say a word.
+That smile and two thumbs up?
+I hope this year gives you
+a hundred more reasons
+to do exactly that.
 
 Happy birthday, Aastha ♥
 Make a wish, take your time,
-and let this year be your favorite one yet.
+and let this year be your favourite one yet.
 `,
 
   /* ---------- 8. Analytics (optional) -------------------------------------- */
@@ -134,7 +137,7 @@ and let this year be your favorite one yet.
       title: "Happy birthday, {name}"                     // the browser tab
     },
     chrome: {                                             // the thin bar at the top
-      slate: "Scene {n} of {total}",
+      slate: "Page {n} of {total}",
       soundHint: "(Sound on, if you can)",
       pauseMusic: "Pause music",
       playMusic: "Play music"
@@ -148,32 +151,29 @@ and let this year be your favorite one yet.
       hint: "(Leave this open. It starts by itself.)",
       timerLabel: "Time left until midnight"              // read aloud by screen readers
     },
-    dark: {                                               // scene 1: the dark room
-      slug: "INT. A QUIET ROOM — {time}",
-      leadOfficial: "It’s officially your birthday, {name}.",   // first hour of the day
-      leadToday: "It’s your birthday, {name}.",                 // later on the birthday
-      leadDefault: "Happy birthday, {name}.",                   // any other time
-      line: "I saved a few lights just for you tonight.",
-      cordLabel: "Pull for the lights",
-      cordAria: "Pull the cord to turn on the lights",
-      cordHint: "(A tap works too.)",
-      lightsUp: "(There you are. It’s all for you.)",
-      midnight: "(Right at midnight. Perfect timing.)",
-      playRecord: "Put the record on"
+    dark: {                                               // scene 1: the scrapbook cover
+      slug: "24 December 2026",
+      greeting: "Happy Birthday,",
+      line: "Seven little memories, one big wish for you.",
+      leftNote: "so graceful",
+      rightNote: "that smile!",
+      playRecord: "Open your surprise",
+      soundHint: "Best with sound on"
     },
     record: {                                             // scene 2: the record player
-      playing: "(It’s your song today.)",
+      title: "A song for {nickname}",
+      playing: "I picked a song for each photo, too.",
       blocked: "(No sound? Tap Play music, up top.)",
       missing: "(The record’s quiet tonight. The show goes on.)",
-      projectorOn: "Turn on the projector"
+      projectorOn: "Open the scrapbook"
     },
     projector: {                                          // scene 3: the photos
-      starring: "STARRING",
+      starring: "My favourite person",
       portraitAlt: "{name}",
-      next: "Next photo",
+      next: "Next memory",
       back: "Back",
       skip: "Skip to the cake",
-      counter: "Photo {n} / {total}",
+      counter: "Memory {n} of {total}",
       photoAlt: "Photo {n} of {total}",
       captionHint: "(add a caption in config.js)",        // only seen with ?preview
       bringCake: "Bring out the cake"
@@ -207,8 +207,8 @@ and let this year be your favorite one yet.
       back: "Back",
       counter: "{n} / {total}",
       cardLabel: "Card {n} of {total}",
-      lightsOff: "Turn off the lights",
-      readAll: "Read it all at once"
+      lightsOff: "One last light",
+      readAll: "Read the whole letter"
     },
     letter: {                                             // the whole message on one page
       heading: "For {nickname}",
@@ -221,18 +221,18 @@ and let this year be your favorite one yet.
       fileName: "a-letter-for-{name}"
     },
     curtain: {                                            // scene 7: one light stays on
-      direction: "(The show’s over. One light stays on for you.)",
+      direction: "I’ll leave this little light on for you.",
       title: "Happy birthday, {name}.",
-      playbill: "Opening night · {date} · {time}",
+      playbill: "You made a wish · {date} · {time}",
       credit: "Lights, music and words by {from}.",
-      replay: "Start from the top",
-      relight: "or light the candles again",
+      replay: "Open it again",
+      relight: "Relight the candles",
       reply: "Write back to {from}",
       replyNoName: "Write back",
       secretOpen: "One last surprise",
       secretLabel: "P.S. — FOR {nickname}",
-      secretTitle: "Your real-world surprise awaits.",
-      secretNote: "Close this page and text me \"ready\" — there’s more waiting for you today. ♥",
+      secretTitle: "There’s one more thing…",
+      secretNote: "Text me \"ready\" when you see this. The rest of your surprise is waiting for you. ♥",
       secretClose: "Close"
     },
     rehearsal: {                                          // notes for YOU, only with ?preview
@@ -241,7 +241,7 @@ and let this year be your favorite one yet.
       roll: "(Rehearsal: {scene}. Tap anywhere to roll.)",
       photoFailed: "{file} didn’t load, so it’s skipped.",
       tooManyPhotos: "Only the first 12 photos are shown.",
-      portraitFailed: "{file} didn’t load. The Starring slide shows the name only.",
+      portraitFailed: "{file} didn’t load. The scrapbook title page shows the name only.",
       musicFailed: "{file} didn’t load. The show runs without music.",
       songSync: "Your song isn’t {seconds} seconds long, so the big moment restarts it from the top.",
       signTrimmed: "The sign fits 20 characters, so it shows “{lights}”.",

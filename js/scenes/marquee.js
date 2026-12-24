@@ -1,6 +1,6 @@
 /* js/scenes/marquee.js · BDAY.Marquee, the signature sign renderer (SPEC 4).
    Font-driven marquee: works for any lettering the browser can render.
-   1. The lettering is set in "Bungee Hairline" (a monoline sign skeleton),
+   1. The lettering is set in "Inter Thin" (a monoline sign skeleton),
       condensed to 64% width (SX), one grapheme at a time.
    2. Each glyph is rasterised once into a small sampling canvas (2 px per CSS px),
       walked breadth-first from its first ink pixel (raster order), and sampled
@@ -24,7 +24,7 @@
     spacing: 0.102, dense: 0.034, gap: 0.10, space: 0.34, pad: 0.12,
     head: 0.42, lineGap: 0.2, reflect: 0.42
   };
-  var FONT = { family: '"Bungee Hairline", "Helvetica Neue", Roboto, "Segoe UI", sans-serif', weight: '400', sx: 0.64 };
+  var FONT = { family: '"Inter Thin", "Helvetica Neue", Roboto, "Segoe UI", sans-serif', weight: '400', sx: 0.64 };
   var SAMPLE = 2;
   var FACE = ['#f2a7b8', '#D96B84', '#a8445f'];   // lit face gradient: dusty rose (top, mid, bottom)
 
@@ -214,7 +214,7 @@
     }
     letters.forEach(function (L) {
       L.dense = L.g.greedy(Math.max(2, H * R.dense * SAMPLE), true).map(function (p) { var c = toCss(L, p); c.par = p.par ? toCss(L, p.par) : null; return c; });
-      /* the box hugs the painted face vertically: Bungee Hairline's caps stand ~14 % of the size above
+      /* the box hugs the painted face vertically: Inter Thin's caps stand ~14 % of the size above
          the alphabetic baseline, so base + descent left an empty band under every letter */
       if (!L.dense.length) return;
       var y0 = Infinity, y1 = -Infinity;

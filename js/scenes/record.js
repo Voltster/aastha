@@ -1,15 +1,14 @@
 /* js/scenes/record.js · scene 2 `record`: the record (SPEC 2.2, 7.2 · WP1 gate-and-record).
-   A record player on a stool, seen from above at three-quarters. The deck is drawn in top view and
-   squashed by CSS; the record and the tonearm are their own layers inside it, so the 33 1/3 rpm spin
+   A record player seen from above. The deck is drawn in top view; the record and the tonearm are their own layers inside it, so the 33 1/3 rpm spin
    and the 600 ms arm swing run on the compositor. t = 0 is the "Put the record on" tap:
-   0.6 s arm + spin-up, 1.2 s crackle, 2.0 s the song from 0:00, 2.4 s the line, 4.6 s the tape. */
+   0.6 s arm + spin-up, 1.2 s crackle, 2.0 s the song from 0:00, 2.4 s the line, 2.95 s the tape. */
 (function (BDAY) {
   'use strict';
   var R = {}, S = { result: null, due: false, key: null, started: false, seq: [], land: false };
   /* geometry, in top-view units of the deck (360 x 270): platter centre and radius, the record,
      the tonearm pivot; the arm swing lands the stylus on the outer groove (L = 200, r = 108) */
   var DECK = { w: 360, d: 270 }, PLAT = { x: 150, y: 132, r: 118 }, DISC = 114, PIVOT = { x: 318, y: 58 }, SWING = 33.9;
-  /* the rig: 400 x 330 screen units; the deck's top plane starts at y 34, squashed by --record-k */
+  /* the rig: 400 x 330 screen units; the deck's top plane starts at y 34, above the paper */
   var RIG = { w: 400, h: 330, x: 20, y: 34 };
 
   function grooves() {
@@ -17,27 +16,6 @@
     for (var r = 108; r > 45; r -= 2.2) s += '<circle r="' + r.toFixed(1) + '"/>';
     return s;
   }
-  var BASE = '<svg viewBox="0 0 400 330" aria-hidden="true" focusable="false"><defs>' +
-    '<filter id="record-soft" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>' +
-    '<linearGradient id="record-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E3A21"/><stop offset=".45" stop-color="#3B2314"/><stop offset="1" stop-color="#1E120A"/></linearGradient>' +
-    '<linearGradient id="record-front-x" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>' +
-    '<linearGradient id="record-seat-side" x1="0" x2="1"><stop offset="0" stop-color="#1A110A"/><stop offset=".5" stop-color="#4A2F1C"/><stop offset="1" stop-color="#1A110A"/></linearGradient>' +
-    '<radialGradient id="record-seat-top" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#6B4428"/><stop offset=".6" stop-color="#3A2416"/><stop offset="1" stop-color="#21140C"/></radialGradient>' +
-    '<linearGradient id="record-leg" x1="0" x2="1"><stop offset="0" stop-color="#170E08"/><stop offset=".45" stop-color="#4A3020"/><stop offset="1" stop-color="#170E08"/></linearGradient></defs>' +
-    '<ellipse cx="200" cy="318" rx="150" ry="8" fill="#000" opacity=".6" filter="url(#record-soft)"/>' +
-    '<path d="M200 236L201 306" stroke="#1D120B" stroke-width="9" stroke-linecap="round"/>' +
-    '<path d="M124 238L96 316M276 238L304 316" stroke="url(#record-leg)" stroke-width="11" stroke-linecap="round"/>' +
-    '<path d="M110 280Q200 299 290 280" stroke="#2A1A0F" stroke-width="5" fill="none"/>' +
-    '<path d="M70 214V228A130 26 0 0 0 330 228V214Z" fill="url(#record-seat-side)"/>' +
-    '<ellipse cx="200" cy="214" rx="130" ry="26" fill="url(#record-seat-top)"/>' +
-    '<path d="M76 224A130 26 0 0 0 324 224" stroke="#FFCF96" stroke-opacity=".22" stroke-width="1.2" fill="none"/>' +
-    '<ellipse cx="200" cy="204" rx="150" ry="12" fill="#000" opacity=".55" filter="url(#record-soft)"/>' +
-    '<path id="record-face" d="M20 149.9A18 8.28 0 0 0 38 158.2H362A18 8.28 0 0 0 380 149.9V183.9A18 8.28 0 0 1 362 192.2H38A18 8.28 0 0 1 20 183.9Z" fill="url(#record-front)"/>' +
-    '<use href="#record-face" fill="url(#record-front-x)"/>' +
-    '<path d="M38 158.9H362" stroke="#FFD19A" stroke-opacity=".55" stroke-width="1.3"/>' +
-    '<path d="M38 191.6H362" stroke="#000" stroke-opacity=".4"/>' +
-    '<rect x="172" y="172" width="56" height="3" rx="1.5" fill="#D8D0C2" opacity=".3"/>' +
-    '<rect x="42" y="191" width="26" height="7" rx="2" fill="#110B09"/><rect x="332" y="191" width="26" height="7" rx="2" fill="#110B09"/></svg>';
   var KNOB = '<stop offset="0" stop-color="#F2ECE0"/><stop offset=".6" stop-color="#A39D93"/><stop offset="1" stop-color="#4E4A45"/>';
   var DECK_SVG = '<svg viewBox="0 0 360 270" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
     '<linearGradient id="record-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4D2C"/><stop offset=".6" stop-color="#5B371F"/><stop offset="1" stop-color="#4A2C18"/></linearGradient>' +
@@ -138,7 +116,14 @@
       R.arm = art('record-arm', ARM_SVG, { transformOrigin: pct(PIVOT.x, DECK.w) + ' ' + pct(PIVOT.y, DECK.d), '--record-swing': SWING + 'deg' });
       R.plane = el('div', { class: 'record-plane', style: { left: pct(RIG.x, RIG.w), top: pct(RIG.y, RIG.h), width: pct(DECK.w, RIG.w), height: pct(DECK.d, RIG.h) } },
         art('record-deck', DECK_SVG), R.disc, art('record-sheen', SHEEN_SVG, box), R.arm);
-      R.rig = el('div', { class: 'record-rig', 'aria-hidden': 'true' }, art('record-base', BASE), R.plane);
+      R.rig = el('div', { class: 'record-rig' }, R.plane);
+      R.plane.setAttribute('aria-hidden', 'true');
+      var title = el('h2', { class: 'record-title' });
+      BDAY.ui.text(title, 'record.title');
+      R.rig.appendChild(title);
+      ['♫', '♪', '♪'].forEach(function (note) {
+        R.rig.appendChild(el('i', { class: 'record-note', 'aria-hidden': 'true', text: note }));
+      });
       root.appendChild(R.rig);
       R.note = el('p', { class: 'direction', hidden: true });
       R.tape = BDAY.ui.tape('record.projectorOn', 'projector-on');   // re-labelled from ctx.forward() when it appears
@@ -160,7 +145,7 @@
       at(1200, function () { BDAY.sfx.play('crackle'); });
       at(2000, function () { start(ctx); });
       at(2400, function () { S.due = true; note(ctx); });
-      at(4600, function () { tape(ctx); });
+      at(2950, function () { tape(ctx); });
       /* "Play music" up top after a refusal, or a song that fails late: the line follows */
       ctx.on(BDAY, 'audio', function () { if (S.key) setNote(currentKey()); });
     },

@@ -1,0 +1,20 @@
+/* All three faces ship with the album. See assets/fonts/OFL.txt. */
+@font-face{
+  font-family:'DM Serif Display';
+  src:url('../assets/fonts/DMSerifDisplay-Regular.ttf') format('truetype');
+  font-display:swap;
+}
+@font-face{
+  font-family:'Caveat Brush';
+  src:url('../assets/fonts/CaveatBrush-Regular.ttf') format('truetype');
+  font-display:swap;
+}
+@font-face{
+  font-family:'Inter Thin';
+  src:url('../assets/fonts/Inter-Thin.ttf') format('truetype');
+  font-display:swap;
+}
+:root{
+  --book:'DM Serif Display',Georgia,serif;
+  --handwriting:'Caveat Brush','Bradley Hand',cursive;
+}

@@ -128,8 +128,9 @@ html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play
 .shot-table__table{position:relative;width:100%;flex:none;display:flex;justify-content:center;margin-top:calc(var(--sign-foot,0px) * -1)}
 .shot-table__top{position:absolute;z-index:-1;left:50%;top:calc(var(--sign-cap,0px) * -.06);bottom:8px;width:min(150vw,1500px);transform:translateX(-50%);
   opacity:min(1, calc(var(--l-moon,.95) + var(--l-warm,0) + var(--l-candle,0) + var(--l-spill,0) + var(--l-spot,0)));  /* dims with the room (cue black = gone) */
-  background:radial-gradient(42% 95% at 50% 0%, rgba(255,170,90,.18), rgba(255,160,80,.05) 55%, transparent 82%),
-    radial-gradient(55% 150% at 50% 0%, rgba(34,32,56,.7), rgba(22,22,40,.32) 55%, transparent 80%)}
+  /* Let the pool of light fade before it reaches the rectangular table edges. */
+  background:radial-gradient(ellipse 48% 48% at 50% 51%, rgba(255,170,90,.16), rgba(255,160,80,.045) 62%, transparent),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(54,18,36,.6), rgba(40,10,28,.24) 55%, transparent)}
 .shot-table__top::after{content:"";position:absolute;left:50%;bottom:0;width:min(130vw,1300px);height:3px;transform:translateX(-50%);
   background:radial-gradient(closest-side, rgba(255,200,140,.3), rgba(255,200,140,.08) 70%, transparent)}
 .shot-table__cake{position:relative;width:min(58vw, 34dvh, 340px)}

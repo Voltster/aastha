@@ -1,16 +1,12 @@
-/* js/scenes/projector.js · scene 3 `projector`: their photos, projected whole on the wall (SPEC 2.3, 5.3, 7.3)
-   Stage root: the wall with a title frame (STARRING, her portrait, her name) and two photo frames that take
-   each photo's own ratio (clamped 9:16 to 21:9, contain, static keystone, vignette and 3 % sepia), the beam
-   (opacity only) and the projector. UI root: caption, counter, Next photo / Back / Skip / Bring out the cake.
-   Every frame is centred on one optical axis and the projector never moves: a shorter frame, a longer beam. */
+/* The scrapbook. Two reusable print slots keep swipe, tap and keyboard navigation
+   instant without decoding every photo on every visit. */
 (function (BDAY) {
   'use strict';
-  var MIN_R = 9 / 16, MAX_R = 21 / 9, TITLE_R = 4 / 3, STEP = 'proj-caption--step';
-  var LENS_Y = 9 / 80, LENS_W = 21 / 160; /* where the beam leaves the projector art (viewBox 160 × 80) */
-  var wall, title, star, portrait, nameEl, slots = [], hit, beam, machine, lens;
+  var MIN_R = 9 / 16, MAX_R = 21 / 9, TITLE_R = 4 / 5, STEP = 'proj-caption--step';
+  var wall, title, star, portrait, nameEl, slots = [], hit;
   var cap, counter, row, next, cake, back, skip;
   var k = 0, shown = null, changing = false, keepId = 0, capTok = 0, settled = false;
-  var geo = null, fit = {}, dust = [], dustW = -1;
+  var geo = null, fit = {};
 
   function U() { return BDAY.util; }
   /* lines read as one announcement: a full stop between them, unless a line already ends a sentence */
@@ -38,8 +34,6 @@
       { ms: ms, delay: delay || 0, fill: 'backwards', reduced: 'run', easing: U().EASE.out });
   }
   function cut(el, to) { fade(el, to, 0); }
-  /* the beam and the lens glow always move together */
-  function light(to, ms) { [beam].concat(lens).forEach(function (n) { fade(n, to, ms); }); }
   /* only the frame on the wall is in the accessibility tree; the faded ones are not read out */
   function expose(f) {
     [title].concat(slots.map(function (s) { return s.el; })).forEach(function (n) {
@@ -146,24 +140,13 @@
     wall.style.setProperty('--proj-dock', side ? 'calc(var(--sp-3) + env(safe-area-inset-bottom))' : Math.round(H - m.top + gap) + 'px');
     if (side) wall.style.setProperty('--proj-side', Math.round(W - m.left + gap) + 'px');
     else wall.style.removeProperty('--proj-side');
-    var r = wall.getBoundingClientRect(), Ww = Math.max(120, r.width), Hw = Math.max(160, r.height);
-    var beamLen = Math.round(U().clamp(Hw * 0.18, 56, 120)), mw = Math.round(U().clamp(Math.min(W * 0.27, Hw * 0.28), 72, 156)), mh = mw / 2;
-    var maxW = W >= 1024 ? Math.min(Ww, 960, W * 0.7) : Ww;
-    var below = mh * (1 - LENS_Y), maxH = Math.min(Hw - beamLen - below, H * (W < 600 ? 0.48 : 0.6));
-    var hmax = 0;
-    [TITLE_R].concat(BDAY.photos.list().map(function (e) { return clampR(e.ratio); })).forEach(function (q) {
-      hmax = Math.max(hmax, Math.min(maxW / q, maxH));
-    });
-    /* the optical centre is fixed: the tallest frame leaves beamLen of beam; a shorter one, a longer beam */
-    var top0 = Math.max(0, (Hw - hmax - beamLen - below) / 2), cy = top0 + hmax / 2, lensY = top0 + hmax + beamLen;
-    geo = { Ww: Ww, Hw: Hw, left: r.left, top: r.top, maxW: maxW, cy: cy, lensY: lensY, mw: mw, mh: mh,
-      hcap: Math.min(maxH, 2 * cy, 2 * (lensY - 56 - cy)) };
-    machine.style.width = mw + 'px';
-    machine.style.top = Math.round(lensY - mh * LENS_Y) + 'px';
+    // Leave space around the print for paper edges, tape and rotation.
+    var r = wall.getBoundingClientRect();
+    geo = { width: r.width, height: r.height };
   }
   function box(q) {
-    var h = Math.min(geo.maxW / q, geo.hcap), w = h * q;
-    return { w: w, h: h, x: (geo.Ww - w) / 2, y: geo.cy - h / 2 };
+    var h = Math.max(1, Math.min(geo.height, geo.width / q, 720, 900 / q)), w = h * q;
+    return { w: w, h: h, x: (geo.width - w) / 2, y: (geo.height - h) / 2 };
   }
   /* her name on the title card: names of several words wrap at the spaces (balanced); a single word too long for
      the card steps its size down to fit (never below --step-0) before it would ever break inside the word */
@@ -178,36 +161,16 @@
     n.overflowWrap = n.width = '';
     if (room > 0 && word > room && fs > 0) n.fontSize = 'max(var(--step-0), ' + Math.floor(fs * room / word * 10) / 10 + 'px)';
   }
-  /* put frame f (ratio q) on the optical centre; the beam (frame edge to lens), the tap target and the dust follow */
   function place(f, q) {
     if (!geo || !f) return;
-    var b = box(q), lensW = geo.mw * LENS_W, pad = b.w * 0.006;
+    var b = box(q);
     [f, hit].forEach(function (n) {
       n.style.left = b.x.toFixed(1) + 'px';
       n.style.top = b.y.toFixed(1) + 'px';
       n.style.width = b.w.toFixed(1) + 'px';
       n.style.height = b.h.toFixed(1) + 'px';
     });
-    beam.style.clipPath = 'polygon(' + (b.x - pad).toFixed(1) + 'px 0, ' + (b.x + b.w + pad).toFixed(1) + 'px 0, ' +
-      (geo.Ww / 2 + lensW / 2).toFixed(1) + 'px 100%, ' + (geo.Ww / 2 - lensW / 2).toFixed(1) + 'px 100%)';
-    geo.w = b.w;
-    geo.bottom = b.y + b.h;
-    geo.L = geo.lensY - geo.bottom;
-    beam.style.top = (geo.bottom - 3).toFixed(1) + 'px';
-    beam.style.height = (geo.L + 3).toFixed(1) + 'px';
     if (f === title) fitName();
-  }
-
-  /* ---- dust: about 20 motes inside the beam's trapezoid (none on the low tier or under reduced motion) ---- */
-  function stopDust() { dust.forEach(function (h) { h.stop(); }); dust = []; dustW = -1; }
-  function startDust(ctx) {
-    stopDust();
-    if (!geo || !geo.w || ctx.reduced || !BDAY.perf.allows('dust')) return;
-    var L = geo.L, w = geo.w, lens = geo.mw * LENS_W, cx = geo.left + geo.Ww / 2, y0 = geo.top + geo.bottom;
-    var at = function (f) { return w - (w - lens) * f; };
-    dust = [BDAY.fx.dust({ rect: { x: cx - at(0.45) / 2, y: y0 + 2, w: at(0.45), h: L * 0.45 - 2 }, count: 12 }),
-      BDAY.fx.dust({ rect: { x: cx - at(0.85) / 2, y: y0 + L * 0.45, w: at(0.85), h: L * 0.4 }, count: 8 })];
-    dustW = w + L;
   }
 
   /* ---- slots: two photo frames, one shown and one decoding the next slide ahead (3 <img> at most) ---- */
@@ -268,9 +231,6 @@
     cap.classList.toggle(STEP, fit[s]);
   }
 
-  /* ---- one slide change: 450 ms busy, kachunk, a 150 ms dark frame (beam at 60 %), swap, 250 ms fade-up,
-     the caption 200 ms later. Reduced motion: a 200 ms crossfade, no dark frame. A photo still loading holds
-     the dark frame for up to 3 s (BDAY.photos.get); one that fails is dropped and the counter shows the rest. ---- */
   function load(ctx, to) {
     if (to <= 0) return Promise.resolve({ to: 0 });
     return BDAY.photos.get(to - 1).then(function (e) {
@@ -287,51 +247,37 @@
     var rd = ctx.reduced, old = shown, t0 = BDAY.clock.now();
     BDAY.ui.busy(controls(), 450);
     BDAY.sfx.play('kachunk');
-    if (!rd) { fade(old, 0, 60); light(0.6, 60); }
+    if (!rd && old) {
+      var side = d > 0 ? -1 : 1;
+      old.style.opacity = '0';
+      U().animate(old, [{ opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translateX(' + (side * 14) + '%) rotate(' + (side * 6) + 'deg)' }],
+        { ms: 210, easing: U().EASE.in, fill: 'backwards' });
+    }
     hideCaption();
     keepId = ctx.every(300, function () { BDAY.ui.busy(controls(), 450); });
     load(ctx, to).then(function (res) {
       ctx.cancel(keepId);
       if (!res || !ctx.isCurrent()) return;
-      ctx.after(rd ? 0 : Math.max(0, 150 - (BDAY.clock.now() - t0)), function () { swap(ctx, res, old); });
+      ctx.after(rd ? 0 : Math.max(0, 210 - (BDAY.clock.now() - t0)), function () { swap(ctx, res, old); });
     }, function (err) { ctx.cancel(keepId); changing = false; U().fault('scene:projector', err); });
   }
-  /* ---- 6 distinct cinematic transitions so every photo of Aastha enters differently ---- */
-  function revealFrame(f, to, rd) {
-    if (!f) return Promise.resolve();
+  // A fresh print settles, then the torn tape and pressed flower stick.
+  function revealFrame(f, to, rd, backwards) {
+    if (rd) return fade(f, 1, 200);
     if (f.getAnimations) f.getAnimations().forEach(function (a) { a.cancel(); });
     f.style.opacity = '1';
-    if (rd || to <= 0) return fade(f, 1, rd ? 200 : 320);
-    var mode = (to - 1) % 6, kf;
-    if (mode === 0) {
-      /* Cinema Zoom-In */
-      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) scale(1.08)' },
-            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) scale(1)' }];
-    } else if (mode === 1) {
-      /* Silk Slide Left */
-      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateX(46px) rotate(1.8deg)' },
-            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateX(0) rotate(0deg)' }];
-    } else if (mode === 2) {
-      /* Blossom Iris Reveal */
-      kf = [{ opacity: 0, clipPath: 'circle(8% at 50% 50%)', transform: 'perspective(900px) rotateX(3deg) scale(.96)' },
-            { opacity: 1, clipPath: 'circle(100% at 50% 50%)', transform: 'perspective(900px) rotateX(3deg) scale(1)' }];
-    } else if (mode === 3) {
-      /* Warm Polaroid Drop */
-      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateY(-38px) rotate(-2.5deg) scale(1.03)' },
-            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateY(0) rotate(0deg) scale(1)' }];
-    } else if (mode === 4) {
-      /* Silk Slide Right */
-      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateX(-46px) rotate(-1.8deg)' },
-            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateX(0) rotate(0deg)' }];
-    } else {
-      /* Soft Dream Focus */
-      kf = [{ opacity: 0, transform: 'perspective(900px) rotateX(3deg) translateY(22px) scale(.93)' },
-            { opacity: 1, transform: 'perspective(900px) rotateX(3deg) translateY(0) scale(1)' }];
-    }
-    return U().animate(f, kf, { ms: 620, fill: 'backwards', reduced: 'run', easing: U().EASE.out });
+    var side = backwards ? -1 : 1;
+    f.style.setProperty('--lean', to % 2 ? '1.8deg' : '-1.8deg');
+    return U().animate(f, [
+      { opacity: 0, transform: 'translate(' + (side * 19) + '%, -6%) rotate(' + (side * 8) + 'deg) scale(1.07)' },
+      { opacity: 1, transform: 'translateY(1%) rotate(' + (-side * 1.5) + 'deg) scale(.99)', offset: .68 },
+      { opacity: 1, transform: 'none' }
+    ], { ms: 560, fill: 'backwards', easing: U().EASE.out });
   }
   function swap(ctx, res, old) {
     var rd = ctx.reduced, N = count(), f = res.to ? res.slot.el : title;
+    var backwards = res.to < k;
     k = res.to;
     place(f, res.to ? res.slot.ratio : TITLE_R);
     if (res.to) res.slot.img.alt = res.e.caption || BDAY.t('projector.photoAlt', { n: k, total: N }) || '';
@@ -339,8 +285,7 @@
     else if (res.to === 0) BDAY.audio.restoreMain();
     if (old && old !== f) { old.classList.remove('is-active'); fade(old, 0, rd ? 200 : 0); }
     f.classList.add('is-active');
-    revealFrame(f, res.to, rd);
-    if (!rd) light(1, 320);
+    revealFrame(f, res.to, rd, backwards);
     shown = f;
     expose(f);
     ctx.phase('slide-' + k);
@@ -352,44 +297,15 @@
     if (k) said = BDAY.t('projector.photoAlt', { n: k, total: N }) || said;
     else said = [BDAY.t('projector.starring'), BDAY.cfg.name].filter(Boolean).join(' ');
     BDAY.ui.say(spoken([said, s]));
-    if (Math.abs(geo.w + geo.L - dustW) > 2 && dust.length) startDust(ctx);
     changing = false;
     prefetch(ctx);
   }
 
-  /* ---- art: a carousel slide projector seen from behind (viewBox 160 × 80; the lens at 80,9 is where
-     the beam leaves). Literal colours are its metal and plastic; the light comes from the tokens. ---- */
-  function machineArt() {
-    var ticks = '';
-    for (var i = 0; i < 40; i++) {
-      var a = i / 40 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-      ticks += 'M' + (80 + 33 * c).toFixed(1) + ' ' + (31 + 5.6 * s).toFixed(1) + 'L' + (80 + 47.5 * c).toFixed(1) + ' ' + (31 + 8 * s).toFixed(1);
-    }
-    return '<defs><radialGradient id="proj-lens-glow"><stop offset="0" class="proj-s-core"/><stop offset=".2" class="proj-s-hot"/>' +
-      '<stop offset=".55" class="proj-s-warm"/><stop offset="1" class="proj-s-off"/></radialGradient>' +
-      '<linearGradient id="proj-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2337"/><stop offset="1" stop-color="#101221"/></linearGradient>' +
-      '<linearGradient id="proj-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3049"/><stop offset="1" stop-color="#20243a"/></linearGradient></defs>' +
-      '<g class="proj-lens"><circle cx="80" cy="10" r="34" fill="url(#proj-lens-glow)"/></g>' +
-      '<rect x="69" y="7" width="22" height="17" rx="3" fill="#191c2e" stroke="#363b55" stroke-width=".9"/>' +
-      '<path d="M69.5 13.5 H90.5" stroke="#2b2f46" stroke-width="1.6"/>' +
-      '<g class="proj-lens"><ellipse cx="80" cy="9" rx="10.5" ry="3.4" class="proj-glass"/></g>' +
-      '<path d="M34 22 H126 L148 40 H12 Z" fill="url(#proj-top)" stroke="#3b4163" stroke-width=".8" stroke-linejoin="round"/>' +
-      '<path d="M35 22.7 H125" class="proj-rim" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<ellipse cx="80" cy="31" rx="50" ry="8.6" fill="#0f1122" stroke="#30354f" stroke-width="1"/>' +
-      '<path d="' + ticks + '" stroke="#3a405d" stroke-width=".7"/>' +
-      '<ellipse cx="80" cy="31" rx="31" ry="5.2" fill="#181b2e" stroke="#2c3048" stroke-width=".8"/>' +
-      '<ellipse cx="80" cy="31" rx="6" ry="1.9" fill="#363c58"/>' +
-      '<path d="M12 40 H148 V68 Q148 72 144 72 H16 Q12 72 12 68 Z" fill="url(#proj-back)" stroke="#353b58" stroke-width=".8"/>' +
-      '<path d="M12.5 40.6 H147.5" stroke="#454c70" stroke-width="1"/>' +
-      '<path d="M22 52 H48 M22 56.5 H48 M22 61 H48" stroke="#2a2e46" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<circle cx="119" cy="59" r="4" fill="#23273b" stroke="#3a4060" stroke-width=".8"/>' +
-      '<circle cx="135" cy="50" r="2.1" class="proj-pilot"/>' +
-      '<path d="M22 72 h14 v3 h-14 Z M124 72 h14 v3 h-14 Z" fill="#0b0d19"/>';
-  }
-
   function quiet() {
-    stopDust();
-    [title, beam].concat(lens, slots.map(function (s) { return s.el; })).forEach(function (n) { cut(n, 0); });
+    [title].concat(slots.map(function (s) { return s.el; })).forEach(function (n) {
+      n.classList.remove('is-active');
+      cut(n, 0);
+    });
     controls().concat([cap, counter]).forEach(function (n) { n.setAttribute('hidden', ''); });
     expose(null);
   }
@@ -400,7 +316,7 @@
     keys: { next: 'next-photo', prev: 'prev-photo' },
     available: function () { return BDAY.photos.count() > 0; },
     mount: function (root, ctx) {
-      var el = U().el, S = U().svg, ui = BDAY.ui;
+      var el = U().el, ui = BDAY.ui;
       star = el('p', { class: 'label proj-star' });
       nameEl = el('p', { class: 'proj-name' });
       portrait = el('img', { class: 'proj-portrait', alt: '', decoding: 'async', hidden: true });
@@ -421,11 +337,10 @@
         return { el: el('div', { class: 'proj-frame' }, img), img: img, src: '', ratio: 16 / 9 };
       });
       hit = el('div', { class: 'proj-hit', 'aria-hidden': 'true' });
-      beam = el('div', { class: 'proj-beam', 'aria-hidden': 'true' });
-      machine = S('svg', { class: 'proj-machine', viewBox: '0 0 160 80', 'aria-hidden': 'true', focusable: 'false' });
-      machine.innerHTML = machineArt();
-      lens = Array.prototype.slice.call(machine.querySelectorAll('.proj-lens'));
-      wall = el('div', { class: 'proj-wall' }, beam, title, slots[0].el, slots[1].el, hit, machine);
+      wall = el('div', { class: 'proj-wall' }, title, slots[0].el, slots[1].el, hit);
+      [title, slots[0].el, slots[1].el].forEach(function (frame) {
+        frame.appendChild(el('span', { class: 'pressed', 'aria-hidden': 'true' }));
+      });
       root.appendChild(wall);
 
       cap = el('p', { class: 'caption proj-caption', hidden: true });
@@ -464,21 +379,18 @@
       expose(title);
       state();
       ctx.on(BDAY, 'fonts:late', function () { layout(ctx); place(shown, shown === title ? TITLE_R : slotFor(shown).ratio); });
-      ctx.on(BDAY, 'reduced', function (d) { if (d && d.on) stopDust(); });
-      ctx.at(600, function () { light(1, rd ? 200 : 400); });
-      ctx.at(1000, function () {
-        fade(title, 1, rd ? 200 : 400);
+      title.classList.add('is-active');
+      ctx.at(100, function () {
+        revealFrame(title, 0, rd, false);
         BDAY.ui.say([BDAY.t('projector.starring'), BDAY.cfg.name].filter(Boolean).join(' '));
-        startDust(ctx);
       });
-      ctx.at(1200, function () { sync(ctx, true); prefetch(ctx); });
+      ctx.at(550, function () { sync(ctx, true); prefetch(ctx); });
     },
-    exit: function () { stopDust(); changing = false; BDAY.audio.restoreMain(); },
+    exit: function () { changing = false; BDAY.audio.restoreMain(); },
     resize: function (ctx) {
       if (!geo) return;
       layout(ctx);
       place(shown, shown === title ? TITLE_R : slotFor(shown).ratio);
-      if (dust.length) startDust(ctx);
     },
     reset: function () {
       k = 0; changing = false; shown = null; geo = null;

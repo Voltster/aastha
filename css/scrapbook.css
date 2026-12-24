@@ -1,0 +1,129 @@
+/* Inside the album. Sunlit pages give way to candlelight when the cake arrives. */
+body:not([data-scene="dark"]){
+  --c-midnight:#220f1b;--rgb-midnight:34,15,27;
+  --c-wick:#fff7e9;--rgb-wick:255,247,233;--c-smoke:#edd5cf;--c-surprise:#c53e63;
+  --c-tape:#f6cece;--c-gaffer:#6d2844;
+  --paper:url("../assets/art/paper.svg") repeat 0 0 / 280px;
+  --sh-tape:drop-shadow(0 3px 3px #390a1842);
+  --sh-tape-lift:drop-shadow(0 6px 5px #390a1842);
+  --sh-tape-press:drop-shadow(0 2px 1px #390a1822);
+}
+body:not([data-scene="dark"]) .room__base{
+  background:radial-gradient(ellipse 86% 82% at 50% 32%, #592338, #341324 58%, #1c0d17);
+}
+body:not([data-scene="dark"]) .room__moon{display:none}
+body:not([data-scene="dark"]) .room::before,
+body:not([data-scene="dark"]) .room::after{
+  content:"";position:absolute;bottom:-4vmin;left:-5vmin;z-index:1;
+  width:min(30vw,39vh);aspect-ratio:7/10;transform-origin:bottom left;
+  background:url("../assets/art/bouquet.webp") no-repeat center bottom / contain;
+  opacity:.38;
+}
+body:not([data-scene="dark"]) .room::after{
+  right:-3vmin;left:auto;scale:-1 1;transform-origin:bottom center;
+  width:min(26vw,35vh);background-image:url("../assets/art/sprig.webp");
+}
+@media (prefers-reduced-motion:no-preference){
+  body:not([data-scene="dark"]) .room::before,
+  body:not([data-scene="dark"]) .room::after{animation:book-sway 6s ease-in-out infinite alternate}
+  body:not([data-scene="dark"]) .room::after{animation-delay:-4s}
+  .overlay .secret-card,.overlay .letter-sheet{animation:unfold .55s var(--ease-out) backwards}
+}
+@keyframes book-sway{to{rotate:2.5deg}}
+@keyframes unfold{from{opacity:0;translate:0 35px;rotate:6deg;scale:.94}}
+body:is([data-scene="record"],[data-scene="projector"]){
+  color-scheme:light;--c-smoke:#713449;--focus-ring:2px solid #9a244b;
+}
+body:is([data-scene="record"],[data-scene="projector"]) .room__base{
+  background:var(--paper),radial-gradient(ellipse at center,#fffaf2,#fff1df);
+}
+body:is([data-scene="record"],[data-scene="projector"]) :is(.festoon,.room__warm),
+body:is([data-scene="record"],[data-scene="projector"]) .chrome::before{display:none}
+body:is([data-scene="record"],[data-scene="projector"]) .chrome{
+  --c-smoke:#581c32;
+}
+body:is([data-scene="record"],[data-scene="projector"]) .music-toggle{font-weight:600}
+body[data-scene="projector"] .room::before{
+  width:min(23vw,33vh);left:-8vmin;
+}
+body:is([data-scene="record"],[data-scene="projector"]) .room::before,
+body:is([data-scene="record"],[data-scene="projector"]) .room::after{opacity:.95}
+body:is([data-scene="record"],[data-scene="projector"]) .room::after{
+  top:7%;bottom:auto;rotate:180deg;scale:1 1;transform-origin:center;right:-10vmin;
+}
+body:is([data-scene="record"],[data-scene="projector"]) .dimmer{background:#fff6e7}
+body:is([data-scene="record"],[data-scene="projector"]) :is(.caption,.counter b,.ghost:hover,.ghost:focus-visible){color:var(--c-ink)}
+body:not([data-scene="dark"]) :is(.chrome,.label,.counter){
+  --font-script:"Helvetica Neue",Arial,sans-serif;--track-caps:.13em;--step--2:clamp(11px,1vw,13px);
+}
+body:not([data-scene="dark"]) .direction{font-size:clamp(17px,2vw,23px)}
+body:not([data-scene="dark"]) .display{font-family:var(--book);font-weight:400;font-style:normal}
+body:not([data-scene="dark"]) .tape{
+  --tilt:-1deg;font-weight:400;font-family:var(--handwriting);
+  font-size:clamp(20px,2.2vw,25px);min-height:48px;padding:.55em 1.2em;
+}
+body:not([data-scene="dark"]) .tape--gaffer{font-size:clamp(18px,1.8vw,21px)}
+body:is([data-scene="record"],[data-scene="projector"]) .tape{color:#fff9ed}
+body:is([data-scene="record"],[data-scene="projector"]) .tape::before{
+  background:var(--paper),#882443;
+}
+body[data-scene="record"] .direction{font:400 clamp(21px,2.5vw,32px)/1.2 var(--handwriting)}
+.scene-ui--record .dock{padding-bottom:max(8dvh,env(safe-area-inset-bottom))}
+.scene-ui--projector .proj-caption{font:400 clamp(21px,2.2vw,30px)/1.17 var(--handwriting)}
+.scene-ui--projector .dock{gap:clamp(5px,1.15vh,12px)}
+.scene-ui--projector .ghost{padding-inline:.4em}
+.scene-ui--projector .proj-row{row-gap:7px}
+.scene-ui--projector .proj-counter{margin-bottom:8px}
+.scene-ui--projector .tape:focus-visible{outline-offset:3px}
+body:is([data-scene="cake"],[data-scene="card"],[data-scene="curtain"]) .festoon .lit{
+  opacity:calc(.3 + var(--l-festoon) * .7);
+}
+.scene--card .cue-card,.overlay .letter-sheet,.overlay .secret-card{
+  font-weight:400;border-radius:3px;
+  background:var(--paper),linear-gradient(160deg,#fffdf6,var(--c-wick));
+  outline:1px solid #b35b743b;outline-offset:-10px;
+}
+.scene--card .cue-card{box-shadow:0 5px 18px #24031140}
+.scene--card .cue-card[data-pos="under"]{--tilt:1.3deg}
+.scene--card .cue-card[data-pos="under2"]{--tilt:-3deg}
+.scene--card .cue-card:not(.card-scroll)::after,.overlay .secret-card::after{
+  content:"";position:absolute;top:1%;right:1%;width:min(20%,10vh);aspect-ratio:3/4;
+  rotate:180deg;pointer-events:none;background:url("../assets/art/sprig.webp") center / contain no-repeat;
+  opacity:.6;
+}
+.scene--card .cue-card p{position:relative;z-index:1}
+.overlay .letter-sheet{background:var(--paper),url("../assets/art/sprig.webp") no-repeat bottom right / min(14%,70px) auto,#fff9ec}
+.overlay .letter-stanza--last{color:#9e2845}
+.overlay .secret-card{position:relative}
+.overlay .secret-title{font:400 var(--step-2)/1.15 var(--book)}
+.overlay .secret-note{font-weight:400}
+.scene-ui--curtain .curtain-secret{font-weight:bold}
+@media (max-width:700px),(max-height:600px){
+  body:not([data-scene="dark"]) .room::before{left:-12vmin;bottom:-1vmin}
+  body:not([data-scene="dark"]) .room::after{right:-13vmin}
+  body:is([data-scene="record"],[data-scene="projector"]) .room::after{right:-12vmin}
+  body:not([data-scene="dark"]):not([data-scene="record"]) .direction{font-size:16px}
+  .scene-ui--record .dock{padding-bottom:max(6dvh,env(safe-area-inset-bottom))}
+  .scene-ui--projector .proj-caption,.scene-ui--record .direction{max-width:81vw}
+  body[data-scene="projector"] .room::before{width:min(26vw,91px);left:-9vmin;bottom:-4vmin}
+  .scene-ui--projector .proj-row{column-gap:5px}
+  .scene-ui--curtain .curtain-sub{gap:0}
+  .scene-ui--curtain .curtain-acts{gap:10px}
+  .scene-ui--curtain .ghost{font-size:15px;padding-inline:.55em}
+  .scene-ui--card .card-row{column-gap:4px}
+  .scene-ui--card .ghost{padding-inline:.4em}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .scene--projector{--proj-top:calc(var(--chrome-h) + 14px)}
+  .scene-ui--projector .proj-aside{gap:4px}
+  .scene-ui--projector .proj-caption{font-size:19px}
+  .scene-ui--projector .proj-counter{margin-bottom:4px}
+  body:not([data-scene="dark"]) .room::after{display:none}
+  .scene-ui--curtain .curtain-title{font-size:clamp(22px,7vh,32px)}
+}
+@media (max-height:620px) and (orientation:portrait){
+  .scene-ui--record .dock{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .scene-ui--curtain .curtain-title{font-size:32px}
+  .scene-ui--curtain .curtain-acts{gap:5px}
+  .scene-ui--curtain .dock{gap:7px}
+}

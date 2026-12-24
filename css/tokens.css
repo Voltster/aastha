@@ -1,7 +1,7 @@
 /* =====================================================================
    css/tokens.css — "Your Name in Lights" (Birthday-Website V3)
-   The room is dark; light is the only colour. Every value used by any
-   stylesheet lives here. Scene CSS may only reference these tokens.
+   Base tokens shared by the cover, scrapbook and candlelit scenes.
+   Scene-specific colours and paper treatments live in scrapbook.css.
    ===================================================================== */
 :root{
   /* ---- Palette: Velvet Rose & Candlelight -------------------------- */
@@ -15,7 +15,7 @@
   /* ---- Materials (objects in the room, not palette colours) -------- */
   --c-tape:#F1E3CE;       /* warm vellum masking tape = primary controls              */
   --c-gaffer:#261D27;     /* plum-charcoal gaffer tape = secondary controls           */
-  --c-ink:#21141C;        /* deep wine ink on tape and cards                          */
+  --c-ink:#581c32;        /* deep wine ink on tape and cards                          */
   --c-brass:#DFBC8A;      /* antique brass cord pull                                  */
   --c-frosting:#F8E1C8;   /* cake frosting in champagne light                         */
   --c-foil:#E8C29B;       /* soft blush gold foil confetti (canvas)                   */
@@ -25,10 +25,10 @@
   --rgb-moon:154,180,232; /* soft moonlit periwinkle fill                             */
 
   /* ---- Type families: Modern Editorial Romance --------------------- */
-  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;              /* used exactly twice   */
-  --font-script:'DM Mono', 'Courier New', Courier, monospace;                /* the screenplay voice */
-  --font-hand:'Caveat', 'Segoe Print', 'Chalkboard SE', cursive, sans-serif; /* warm handwritten     */
-  --font-sign:'Bungee Hairline', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif; /* canvas skeleton */
+  --font-display:'DM Serif Display', Georgia, 'Times New Roman', serif;              /* used exactly twice   */
+  --font-script:Georgia, 'Times New Roman', serif;                /* the screenplay voice */
+  --font-hand:'Caveat Brush', 'Segoe Print', 'Chalkboard SE', cursive, sans-serif; /* warm handwritten     */
+  --font-sign:'Inter Thin', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif; /* canvas skeleton */
   --hand-axes:normal;
 
   /* ---- Fluid type scale (min @360px → max @1440px) ------------------ */
@@ -82,7 +82,7 @@
 
   /* ---- Breakpoints (reference; media queries use the literal values) --
      phone   : < 600px  (master frame 390×844, min 360×640)
-     wide    : ≥ 760px  (script/cord diagonal, docks go horizontal)
+     wide    : ≥ 760px  (docks go horizontal)
      desktop : ≥ 1024px ;  xl : ≥ 1440px (max composition width 1440)
      short   : (max-height: 700px)   landscape phone: (orientation: landscape) and (max-height: 500px) */
 }

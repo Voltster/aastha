@@ -35,17 +35,13 @@
       return keys.map(function (k) { return t.has(k) ? t(k) || '' : ''; }).join(' ');
     };
     var hand = c.lines.join(' ') + ' ' + c.photos.map(function (p) { return p.caption; }).join(' ') + ' ' +
-      words(['dark.cordLabel', 'dark.playRecord', 'record.projectorOn', 'projector.next', 'projector.bringCake', 'cake.strike',
+      words(['dark.leftNote', 'dark.rightNote', 'record.projectorOn', 'projector.next', 'projector.bringCake', 'cake.strike',
         'cake.light', 'cake.hold', 'peak.openCard', 'card.next', 'card.lightsOff', 'card.readAll', 'letter.save',
         'letter.heading', 'curtain.replay', 'curtain.reply', 'curtain.replyNoName']);
-    var script = [c.name, c.nickname, c.from].join(' ');
     return [
-      { spec: '400 100px "Bungee Hairline"', text: (c.lights || '') + 'H', family: 'Bungee Hairline' },
-      { spec: '400 1em "DM Mono"', text: script, family: 'DM Mono' },
-      { spec: '500 1em "DM Mono"', text: script, family: 'DM Mono' },
-      { spec: 'italic 400 1em "DM Mono"', text: script, family: 'DM Mono' },
-      { spec: '700 1em "Caveat"', text: hand, family: 'Caveat' },
-      { spec: 'italic 700 1em "Fraunces"', text: words(['peak.title', 'curtain.title', 'curtain.secretTitle']), family: 'Fraunces' }
+      { spec: '400 100px "Inter Thin"', text: (c.lights || '') + 'H', family: 'Inter Thin' },
+      { spec: '400 1em "Caveat Brush"', text: hand, family: 'Caveat Brush' },
+      { spec: '400 1em "DM Serif Display"', text: words(['dark.greeting', 'dark.playRecord', 'record.title', 'peak.title', 'curtain.title', 'curtain.secretTitle']), family: 'DM Serif Display' }
     ];
   }
   async function panels() {

@@ -14,7 +14,7 @@
   var STAND_RX = 48, FOOT_Y = 234;               // the stand's foot, where the matchbox stands beside it
   var WICK_FRESH = '#EFE3CF', WICK_BURNT = '#1D1416', HEAD = '#B8333F', HEAD_BURNT = '#2B1D1A';
   var FLAME_D = 'M10 .5C12.2 8.6 18.6 16.4 18.6 26.6 18.6 34.2 14.8 39.5 10 39.5S1.4 34.2 1.4 26.6C1.4 16.4 7.8 8.6 10 .5Z';
-  var FAM = "'Bungee Hairline', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif";
+  var FAM = "'Inter Thin', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif";
 
   var C = null, U = null, S = null;              // ctx, BDAY.util, BDAY.util.svg
   var R = {};                                    // elements
@@ -800,9 +800,9 @@
     var list = BDAY.cfg.candles || [];
     buildCandles();
     if (list.length && list[0].kind === 'digit') {
-      BDAY.fonts.ready.then(function () { return BDAY.fonts.load('400 100px "Bungee Hairline"', '0123456789'); })
+      BDAY.fonts.ready.then(function () { return BDAY.fonts.load('400 100px "Inter Thin"', '0123456789'); })
         .then(function (ok) { safe(function () { setDigits(ok ? 'tube' : 'fill'); }); });
-      ctx.listen(BDAY, 'fonts:late', function (d) { if (d && d.family === 'Bungee Hairline') setDigits('tube'); });
+      ctx.listen(BDAY, 'fonts:late', function (d) { if (d && d.family === 'Inter Thin') setDigits('tube'); });
     }
     reset();
   }

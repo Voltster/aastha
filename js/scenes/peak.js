@@ -107,7 +107,7 @@
       if (!deep && BDAY.clock.now() > dipUntil) return;
     }
     /* forced before the faces settled (a quick roll on a deep link): the fallback face is sampled
-       now, and the sign is rebuilt once when Bungee Hairline lands (fonts:late covers only the
+       now, and the sign is rebuilt once when Inter Thin lands (fonts:late covers only the
        faces that miss the 3 s timeout) */
     early = !fontsDone;
     build();
@@ -273,45 +273,24 @@
   Object.defineProperty(BDAY.sign, 'ready', { enumerable: true, get: function () { return readyP; } });
 
   /* ---- the title, the dock, the sign button ---- */
-  function textTop(el) {
-    try {
-      var rg = document.createRange(), t = Infinity;
-      rg.selectNodeContents(el);
-      Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width > 0) t = Math.min(t, r.top); });
-      return t < Infinity ? t : null;
-    } catch (e) { return null; }
-  }
-  /* The title's bottom edge sits 0.44 H below the canvas top (the tile's lockup), so it lies across
-     the tops of the letters. Short screens (360 × 640, landscape phones, short laptops) can leave no
-     room for it between the chrome and the sign: it is then scaled from its bottom edge, sliding down
-     over the top quarter of the letters only when scaling to .75 is not enough (its Midnight outline
-     reads over lit bulbs, 3.4 rule 5), so her name stays readable under it. */
+  // Fit the heading in the clear space above the painted bulbs. The canvas
+  // includes transparent padding and the whole shot can scale during a wish.
   var titleK = 1;
   function positionTitle() {
     if (!title || !m || !built || !m.hCss || !C.ui || title.hidden) return;
     if (title.getAnimations) { try { title.getAnimations().forEach(function (a) { a.finish(); }); } catch (e) { /* ignore */ } }
-    var cr = cv.getBoundingClientRect(), ur = C.ui.getBoundingClientRect();
-    if (!(cr.width > 0) || !(ur.height > 0)) return;
-    var k = cr.height / m.hCss, cap = cr.top + m.H * BDAY.Marquee.R.head * k, y = cap + 0.02 * m.H * k;
-    var put = function (yy, kk) {
-      titleK = kk;
-      title.style.setProperty('--peak-title-k', String(Math.round(kk * 1000) / 1000));
-      title.style.setProperty('--peak-title-b', Math.round(ur.bottom - yy) + 'px');
-    };
+    var cr = cv.getBoundingClientRect(), ur = C.ui.getBoundingClientRect(), sign = signBox();
+    if (!(cr.width > 0) || !(ur.height > 0) || !sign) return;
+    var chrome = document.querySelector('.chrome');
+    var ceiling = (chrome ? chrome.getBoundingClientRect().bottom : ur.top) + 4;
+    var bottom = sign.top - 14;
     title.style.setProperty('--peak-title-l', Math.round(cr.left - ur.left) + 'px');
     title.style.setProperty('--peak-title-w', Math.round(cr.width) + 'px');
-    put(y, 1);
-    /* text rects are the font's content boxes; Shrikhand's ink starts ~0.25 em below their top */
-    var chrome = document.querySelector('.chrome'), fs = parseFloat(getComputedStyle(title).fontSize) || 48;
-    var lim = (chrome ? chrome.getBoundingClientRect().bottom : 0) + 2 - 0.2 * fs, top = textTop(title);
-    if (top === null || top >= lim) return;
-    /* her name is the hero: the title first shrinks (to .75) where it stands, then slides down over
-       the top row of bulbs (at most .25 H), and only then shrinks further (never below .6) */
-    var h = y - top, room = cap + 0.25 * m.H * k - lim, fit = (y - lim) / h, K1 = 0.75;
-    if (fit >= K1) { put(y, fit); return; }
-    if (K1 * h <= room) { put(lim + K1 * h, K1); return; }
-    var kk = Math.max(0.6, room / h);
-    put(Math.min(lim + kk * h, cap + 0.6 * m.H * k), kk);
+    title.style.setProperty('--peak-title-b', Math.ceil(ur.bottom - bottom) + 'px');
+    title.style.setProperty('--peak-title-k', '1');
+    var height = title.offsetHeight || 1;
+    titleK = Math.max(0.4, Math.min(1, (bottom - ceiling) / height));
+    title.style.setProperty('--peak-title-k', String(titleK));
   }
   function landTitle(animate) {
     if (!title || title.classList.contains('is-on')) return;
@@ -320,7 +299,7 @@
     if (!animate) return;
     if (reducedNow()) U().animate(title, [{ opacity: 0 }, { opacity: 1 }], { ms: 200, reduced: 'run', fill: 'none' });
     else {
-      U().animate(title, [{ opacity: 0, scale: String(0.92 * titleK), translate: '0 8px' }, { opacity: 1, scale: String(titleK), translate: '0 0' }],
+      U().animate(title, [{ opacity: 0, scale: String(0.92 * titleK), translate: '0 -3px' }, { opacity: 1, scale: String(titleK), translate: '0 0' }],
         { ms: 500, easing: U().EASE.spring || 'cubic-bezier(.2,.9,.2,1.15)', fill: 'none' });
     }
   }
@@ -570,8 +549,8 @@
     rebuild();
   }
   function onFontsLate(d) {
-    if (d && d.family === 'Fraunces') { geometry(); return; }
-    if (!d || d.family !== 'Bungee Hairline' || lateDone || reached || !built) return;
+    if (d && d.family === 'DM Serif Display') { geometry(); return; }
+    if (!d || d.family !== 'Inter Thin' || lateDone || reached || !built) return;
     lateDone = true;
     rebuild();
   }

@@ -16,12 +16,14 @@
   left:var(--peak-ring-x,0px);top:var(--peak-ring-y,0px);width:var(--peak-ring-w,100%);height:var(--peak-ring-h,100%);
   border-radius:var(--r-focus);outline:var(--focus-ring);outline-offset:4px}
 
-/* The title: real text in a heading, laid across the top of the letters. peak.js places it
+/* The title: real text in a heading, above the painted letters. peak.js places it
    from the sign's on-screen rect (--peak-title-l/-w/-b); it stays laid out but invisible until
    it lands, so its box is part of the confetti clear zone from the clunk on. */
 .scene-ui--peak .peak-title{position:absolute;z-index:1;left:var(--peak-title-l,0px);width:var(--peak-title-w,100%);
   bottom:var(--peak-title-b,62%);padding:0 var(--gutter);visibility:hidden;pointer-events:none;
-  transform-origin:50% 100%;scale:var(--peak-title-k,1)}   /* fit on short screens only (peak.js); 1 everywhere else */
+  transform:none;line-height:1.22;transform-origin:50% 100%;scale:var(--peak-title-k,1)}
+/* The unlit string would cross the heading on short screens. */
+body[data-scene="peak"] .festoon{visibility:hidden}   /* fit on short screens only (peak.js); 1 everywhere else */
 .scene-ui--peak .peak-title.is-on{visibility:visible}
 /* landscape phones: the vw-driven display size (~62 px at 844 × 390) would wrap the title to two lines
    in a 390 px tall room; sized to the height it stays one line above the sign */

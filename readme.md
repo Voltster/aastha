@@ -1,20 +1,15 @@
-# ⭐⭐ Give a star if you are helped by this repo 🙏⭐⭐
-# Happy Birthday
+# Aastha’s birthday scrapbook
 
-<img width="1440" height="900" alt="preview" src="assets/images/preview-v3.jpg" />
+Open `index.html` to start. All three fonts, the artwork, photos and audio are local. No build step is required.
 
+The cover uses photos three and six from `config.js` with handwritten labels in `ui.dark`. Edit the cover date and message there when changing the photos. The optional countdown uses the separate `birthdayDate` field.
 
-## A Happy Birthday surprise in HTML5, CSS3 and JavaScript.
+## Inside the scrapbook
 
-URL: http://tiny.cc/brthday-web
-
-Technology Used: HTML5 CSS3 JavaScript (no jQuery, no Bootstrap, nothing to install)
-
-## UPDATE V.3 · "Your Name in Lights"
-- A brand new show. She opens a dark room, and every light in it is hers to turn on: the string lights, the record, the projector and the candles.
+- Open the cover to start the record player. Tap or swipe through the prints, then light the candles.
 - She makes a wish and blows out the candles (hold the button, or blow into the mic). The room goes dark... then her name lights up in bulbs while the song sings it. 💡
 - Works on phones now! Made phone-first, and it still looks good on tablets and desktop.
-- Your photos are projected on the wall: 1 to 12 of them, any shape, never cropped.
+- The scrapbook shows 1 to 12 photos in full. Only the two cover prints use a crop.
 - Your message comes on hand-lettered cue cards she flips herself, and she can save the whole letter as a picture.
 - Optional countdown that keeps the page locked until midnight on her birthday.
 - Optional "Write back" button at the end that opens your WhatsApp (or any link).
@@ -87,8 +82,8 @@ Put your photos in assets/images, then list them in config.js, part 5:
 1 to 12 photos, any size and any shape. They are shown whole, never cropped.
 caption is optional ("" = no caption).
 Tip: keep each photo under ~2000 px and ~1 MB so it opens fast on her phone.
-Her picture for the "Starring" slide is portrait: "assets/images/person.png" (part 1).
-Heads-up: photo3.jpg to photo5.jpg are copies of photo1.jpg and photo2.jpg. Replace or delete them.
+Her scrapbook title photo is portrait: "assets/images/person.png" (part 1).
+Each photo can have an optional music field with an audio path in assets/audio.
 ```
 
 </details>
@@ -200,8 +195,7 @@ run  python3 -m http.server  in this folder and open http://localhost:8000/?prev
 <summary><b>What is googleAnalyticsId?</b></summary>
 
 ```
-It counts visits with Google Analytics. The id in the file belongs to the original author,
-so put your own (G-XXXXXXXXXX) or "" for no tracking at all.
+This optional Google Analytics setting is empty by default.
 Visits from ?preview and ?scene= are never counted.
 ```
 
@@ -225,7 +219,7 @@ or a backtick inside your message.
 She needs a link. The easiest is GitHub Pages: fork this repo, change config.js,
 then Settings > Pages > Deploy from a branch > main, / (root) > Save.
 After a minute it's live at https://<your-username>.github.io/Birthday-Website/
-The link preview says "A surprise for you", so nothing gets spoiled
+The link preview says "For Aastha — a quiet surprise"
 (want other words? change <title> and the description lines near the top of index.html).
 Then send it at midnight 😉 It's made for phones, and sound on is best.
 ```

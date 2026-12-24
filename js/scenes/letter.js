@@ -1,7 +1,6 @@
 /* js/scenes/letter.js · the read-it-all letter (SPEC 2.6 "The letter overlay", 6.6.4 item 4, 7.6).
    Registers the global actions read-all, save-letter and close-letter, fills the .overlay frame
-   that ui.js owns, and draws "Save it as a picture": a 1080 px PNG of text only (never images,
-   so the canvas is never tainted on file://). Package cue-cards-and-letter. */
+   that ui.js owns, and draws "Save it as a picture": a 1080 px PNG on matching stationery. */
 (function (BDAY) {
   'use strict';
   var WIDTH = 1080, MAX_H = 15000, broken = false, view = null;
@@ -31,6 +30,12 @@
     if (!BDAY.cfg.cards || !BDAY.cfg.cards.length) return;
     var el = U().el, W = words(), n = W.stanzas.length;
     var v = { words: W, saving: false };
+    // Local files can taint an export canvas. Leave the drawn border on its own in that case.
+    if (/^https?:$/.test(location.protocol)) {
+      v.sprig = new Image();
+      v.sprig.crossOrigin = 'anonymous';
+      v.sprig.src = 'assets/art/sprig.webp';
+    }
     var head = el('p', { class: 'label letter-heading', id: 'letter-heading' });
     var labelled = BDAY.ui.text(head, 'letter.heading');
     v.close = BDAY.ui.ghost('letter.close', 'close-letter', { hidden: false });
@@ -81,13 +86,8 @@
   }
 
   /* ---- the picture: colours from the tokens, his hand from the page's own fonts ---- */
-  function triplet(name, hex) {
+  function triplet(name) {
     var s = U().token(name), m;
-    if (hex) {
-      m = /^#([0-9a-f]{6})$/i.exec(s);
-      if (m) { var x = parseInt(m[1], 16); return [x >> 16 & 255, x >> 8 & 255, x & 255]; }
-      return null;
-    }
     m = s.split(',').map(function (c) { return parseInt(c, 10); });
     return m.length === 3 && m.every(function (c) { return isFinite(c); }) ? m : null;
   }
@@ -132,9 +132,9 @@
     add('500 {px} ' + script, 30, W.heading, 1.3, 0, { upper: true, track: 0.14 });
     W.stanzas.forEach(function (lines, i) {
       var last = i === W.stanzas.length - 1, size = last ? 76 : 62;     // Caveat runs visually lighter/smaller than Shantell Sans
-      lines.forEach(function (l, j) { add('700 {px} ' + hand, size, l, last ? 1.18 : 1.24, j ? 0 : i ? size * 0.95 : 72, { hang: 0.7 }); });
+      lines.forEach(function (l, j) { add('400 {px} ' + hand, size, l, last ? 1.18 : 1.24, j ? 0 : i ? size * 0.95 : 72, { hang: 0.7 }); });
     });
-    add('700 {px} ' + hand, 62, W.signoff, 1.24, 52);
+    add('400 {px} ' + hand, 62, W.signoff, 1.24, 52);
     add('italic 400 {px} ' + script, 30, W.stamp, 1.4, 48);
     return list;
   }
@@ -143,7 +143,7 @@
     list.forEach(function (b) { h += b.gap + b.lines.length * b.lh; });
     return h + 112;
   }
-  function draw(W) {
+  function draw(W, sprig) {
     var cv = document.createElement('canvas'), x = cv.getContext && cv.getContext('2d');
     if (!x) return null;
     var s = 1, list = blocks(x, W, s), H = measure(list);
@@ -151,14 +151,26 @@
     cv.width = WIDTH;
     cv.height = Math.min(MAX_H, Math.ceil(H));
     var wick = triplet('--rgb-wick') || [255, 241, 214], tung = triplet('--rgb-tungsten') || wick;
-    var mid = triplet('--rgb-midnight') || [11, 13, 27], ink = triplet('--c-ink', true) || mid;
+    var mid = triplet('--rgb-midnight') || [11, 13, 27];
     var g = x.createLinearGradient(0, 0, 0, cv.height);   // card stock: lamp-warm towards the bottom
     g.addColorStop(0, rgba(wick));
     g.addColorStop(0.3, rgba(wick));
     g.addColorStop(1, rgba(mix(mix(wick, tung, 0.11), mid, 0.05)));
     x.fillStyle = g;
     x.fillRect(0, 0, cv.width, cv.height);
-    x.fillStyle = rgba(ink);
+    x.strokeStyle = '#ba8690';
+    x.lineWidth = 2;
+    x.strokeRect(32, 32, WIDTH - 64, cv.height - 64);
+    x.strokeStyle = '#d4ae7b';
+    x.strokeRect(42, 42, WIDTH - 84, cv.height - 84);
+    if (sprig && sprig.complete && sprig.naturalWidth) {
+      x.save();
+      x.translate(WIDTH, 0);
+      x.rotate(Math.PI);
+      x.drawImage(sprig, 0, 0, 150, 207);
+      x.restore();
+    }
+    x.fillStyle = U().token('--c-ink') || '#581c32';
     x.textBaseline = 'middle';
     var y = 112;
     list.forEach(function (b) {
@@ -210,13 +222,9 @@
     v.saving = true;
     btn.setAttribute('aria-disabled', 'true');
     var W = v.words;
-    Promise.all([
-      BDAY.fonts.load('700 1em "Caveat"', plain(W)),
-      BDAY.fonts.load('500 1em "DM Mono"', W.heading || ''),
-      BDAY.fonts.load('italic 400 1em "DM Mono"', W.stamp || '')
-    ]).then(function () {
+    BDAY.fonts.load('400 1em "Caveat Brush"', plain(W)).then(function () {
       if (view !== v) return null;                       // closed meanwhile: nothing to show
-      var cv = draw(W);
+      var cv = draw(W, v.sprig);
       if (!cv) throw new Error('no 2D canvas');
       return deliver(v, cv);
     }).then(function (key) {

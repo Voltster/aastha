@@ -262,18 +262,9 @@
   }
   BDAY.params = parseParams();
 
-  /* ---- fonts ----
-     The Google Fonts sheet never blocks the first paint (index.html loads it as media="print" and
-     flips it to "all" on load or error, 8.3). A face can only be asked for once its @font-face
-     rules exist, so every load below waits for the sheet first, inside its own timeout. */
-  var sheet = new Promise(function (resolve) {
-    var l = document.querySelector('link[data-fonts]');
-    if (!l || l.media !== 'print') { resolve(); return; }
-    l.addEventListener('load', function () { resolve(); });
-    l.addEventListener('error', function () { resolve(); });
-  });
+  /* Local font rules are registered by css/fonts.css before boot. */
   function faces(spec, text) {
-    return sheet.then(function () { return document.fonts.load(spec, text ? String(text) : undefined); });
+    return document.fonts.load(spec, text ? String(text) : undefined);
   }
   BDAY.fonts = {
     ready: Promise.resolve(),
