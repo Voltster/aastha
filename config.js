@@ -27,7 +27,7 @@ window.BDAY_CONFIG = {
   portrait: "assets/images/WhatsApp Image 2026-12-24 at 11.02.51.jpeg",   // her picture for the scrapbook title page. "" = none
 
   /* ---------- 2. Who it's from -------------------------------------------- */
-  from: "",              // your name (e.g. "Rohit"). "" = your name is never shown anywhere
+  from: "Rohit",         // your name (e.g. "Rohit"). "" = your name is never shown anywhere
   replyLink: "",         // optional: a link she can tap at the very end to message you,
                          // e.g. "https://wa.me/91XXXXXXXXXX". "" = no button
 

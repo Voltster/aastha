@@ -219,8 +219,12 @@ or a backtick inside your message.
 She needs a link. The easiest is GitHub Pages: fork this repo, change config.js,
 then Settings > Pages > Deploy from a branch > main, / (root) > Save.
 After a minute it's live at https://<your-username>.github.io/Birthday-Website/
-The link preview says "For Aastha — a quiet surprise"
-(want other words? change <title> and the description lines near the top of index.html).
+The link preview shows a floral envelope and says "For Aastha, with love 💌".
+The preview uses assets/images/aastha-share-preview.jpg and the Open Graph tags
+near the top of index.html. They are set up for https://voltster.github.io/aastha/.
+If hosting elsewhere, update og:url, og:image and twitter:image to the final public
+HTTPS URLs. After deploying, send the public link to yourself to check the preview
+before sending it to Aastha.
 Then send it at midnight 😉 It's made for phones, and sound on is best.
 ```
 
